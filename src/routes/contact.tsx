@@ -1,0 +1,92 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact Us — Marvel Girls" },
+      { name: "description", content: "Get in touch with Marvel Girls. We'd love to hear from you." },
+      { property: "og:title", content: "Contact Us — Marvel Girls" },
+      { property: "og:description", content: "Get in touch with Marvel Girls." },
+    ],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-20">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+        <span className="text-primary text-sm font-semibold uppercase tracking-wider">Get In Touch</span>
+        <h1 className="font-display text-4xl md:text-5xl font-bold mt-2 text-foreground">Contact Us</h1>
+        <p className="text-muted-foreground mt-3 max-w-lg mx-auto">Have a question, partnership inquiry, or just want to say hi? We'd love to hear from you.</p>
+      </motion.div>
+
+      <div className="grid gap-10 lg:grid-cols-5">
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 space-y-6">
+          {[
+            { icon: Mail, label: "Email", value: "hello@marvelgirls.com" },
+            { icon: Phone, label: "Phone", value: "+234 800 MARVEL" },
+            { icon: MapPin, label: "Location", value: "Lagos, Nigeria" },
+          ].map((c) => (
+            <div key={c.label} className="flex items-start gap-4 p-4 rounded-xl bg-card border border-border/50">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg gradient-primary shrink-0">
+                <c.icon className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-foreground">{c.label}</p>
+                <p className="text-sm text-muted-foreground">{c.value}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="lg:col-span-3">
+          {sent ? (
+            <div className="flex flex-col items-center justify-center text-center rounded-xl border border-border bg-card p-12">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full gradient-primary mb-4">
+                <Send className="h-7 w-7 text-white" />
+              </div>
+              <h2 className="font-display text-2xl font-bold text-foreground">Message Sent!</h2>
+              <p className="text-muted-foreground mt-2">We'll get back to you soon. 💖</p>
+              <Button className="mt-6" onClick={() => setSent(false)}>Send Another</Button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-border bg-card p-6 md:p-8">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input id="name" required placeholder="Your name" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input id="email" type="email" required placeholder="you@example.com" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="message">Message</Label>
+                <Textarea id="message" required placeholder="Tell us what's on your mind..." rows={6} />
+              </div>
+              <Button variant="hero" size="lg" type="submit" className="w-full">
+                Send Message <Send className="h-4 w-4" />
+              </Button>
+            </form>
+          )}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
