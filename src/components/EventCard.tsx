@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Calendar, MapPin, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TicketModal } from "@/components/TicketModal";
 import type { EventData } from "@/lib/events-data";
-
 const statusColors: Record<EventData['status'], string> = {
   upcoming: "bg-primary text-primary-foreground",
   ongoing: "bg-gold text-gold-foreground",
