@@ -133,5 +133,6 @@ function EventDetailPage() {
       </div>
 
       <TicketModal event={event} open={ticketOpen} onOpenChange={setTicketOpen} />
+    </div>
   );
 }
