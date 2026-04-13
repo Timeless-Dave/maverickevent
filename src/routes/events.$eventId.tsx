@@ -36,7 +36,7 @@ export const Route = createFileRoute("/events/$eventId")({
 
 function EventDetailPage() {
   const event = Route.useLoaderData();
-
+  const [ticketOpen, setTicketOpen] = useState(false);
   return (
     <div>
       <div className="relative h-[50vh] min-h-[400px]">
@@ -119,8 +119,8 @@ function EventDetailPage() {
               </div>
 
               {event.status !== "past" ? (
-                <Button variant="hero" size="lg" className="w-full" asChild>
-                  <Link to="/checkout" search={{ eventId: event.id }}>Buy Tickets</Link>
+                <Button variant="hero" size="lg" className="w-full" onClick={() => setTicketOpen(true)}>
+                  Buy Tickets
                 </Button>
               ) : (
                 <Button variant="secondary" size="lg" className="w-full" disabled>
@@ -128,6 +128,12 @@ function EventDetailPage() {
                 </Button>
               )}
             </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <TicketModal event={event} open={ticketOpen} onOpenChange={setTicketOpen} />
+    </div>
           </motion.div>
         </div>
       </div>
