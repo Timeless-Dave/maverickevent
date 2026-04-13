@@ -1,0 +1,86 @@
+import { Link, useLocation } from "@tanstack/react-router";
+import { useState } from "react";
+import { Menu, X, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/events", label: "Events" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  return (
+    <header className="sticky top-0 z-50 glass">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+        <Link to="/" className="flex items-center gap-2 group">
+          <Sparkles className="h-7 w-7 text-primary transition-transform group-hover:rotate-12" />
+          <span className="font-display text-xl font-bold gradient-text tracking-tight">
+            Marvel Girls
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-primary/10 hover:text-primary ${
+                location.pathname === link.to
+                  ? "text-primary bg-primary/5"
+                  : "text-muted-foreground"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
+          <Button variant="hero" size="default" asChild>
+            <Link to="/events">Get Tickets</Link>
+          </Button>
+        </div>
+
+        <button
+          onClick={() => setOpen(!open)}
+          className="rounded-lg p-2 text-foreground md:hidden hover:bg-primary/10 transition-colors"
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="border-t border-border bg-background px-4 pb-4 pt-2 md:hidden animate-fade-in">
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={() => setOpen(false)}
+              className={`block rounded-lg px-4 py-3 text-base font-medium transition-colors ${
+                location.pathname === link.to
+                  ? "text-primary bg-primary/5"
+                  : "text-muted-foreground hover:text-primary"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className="mt-3 flex items-center gap-3">
+            <ThemeToggle />
+            <Button variant="hero" size="default" className="flex-1" asChild>
+              <Link to="/events" onClick={() => setOpen(false)}>Get Tickets</Link>
+            </Button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
