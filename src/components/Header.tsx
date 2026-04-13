@@ -9,6 +9,7 @@ const navLinks = [
   { to: "/events", label: "Events" },
   { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact" },
+  { to: "/admin", label: "Admin Panel" },
 ] as const;
 
 export function Header() {

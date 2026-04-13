@@ -1,0 +1,167 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { Plus, Trash2, CalendarPlus, LayoutDashboard } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { addCustomEvent, deleteCustomEvent, getCustomEvents, getAllEvents } from "@/lib/events-store";
+import type { EventData } from "@/lib/events-data";
+
+export const Route = createFileRoute("/admin")({
+  head: () => ({
+    meta: [
+      { title: "Admin Panel — Maverick Grills" },
+      { name: "description", content: "Manage events for Maverick Grills." },
+    ],
+  }),
+  component: AdminPage,
+});
+
+const defaultForm = {
+  title: "",
+  description: "",
+  date: "",
+  time: "",
+  location: "",
+  category: "BBQ",
+  image: "",
+  regular: "",
+  vip: "",
+};
+
+function AdminPage() {
+  const [form, setForm] = useState(defaultForm);
+  const [customs, setCustoms] = useState(getCustomEvents());
+  const allEvents = getAllEvents();
+
+  const handleAdd = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newEvent: EventData = {
+      id: `custom-${Date.now().toString(36)}`,
+      title: form.title,
+      description: form.description,
+      date: form.date,
+      time: form.time,
+      location: form.location,
+      category: form.category,
+      image: form.image || "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
+      status: "upcoming",
+      prices: {
+        regular: parseInt(form.regular) || 5000,
+        vip: parseInt(form.vip) || 15000,
+      },
+    };
+    addCustomEvent(newEvent);
+    setCustoms(getCustomEvents());
+    setForm(defaultForm);
+  };
+
+  const handleDelete = (id: string) => {
+    deleteCustomEvent(id);
+    setCustoms(getCustomEvents());
+  };
+
+  const set = (key: string, val: string) => setForm((f) => ({ ...f, [key]: val }));
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-20">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
+        <div className="flex items-center gap-3 mb-2">
+          <LayoutDashboard className="h-7 w-7 text-primary" />
+          <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">Admin Panel</h1>
+        </div>
+        <p className="text-muted-foreground">Manage events for Maverick Grills. Changes appear instantly on the Events page.</p>
+        <Badge variant="outline" className="mt-2 text-xs">Testing Mode — No Auth Required</Badge>
+      </motion.div>
+
+      <div className="grid gap-10 lg:grid-cols-2">
+        {/* Add Event Form */}
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
+          <div className="rounded-xl border border-border bg-card p-6 md:p-8">
+            <h2 className="font-display text-xl font-bold text-foreground mb-6 flex items-center gap-2">
+              <CalendarPlus className="h-5 w-5 text-primary" /> Add New Event
+            </h2>
+            <form onSubmit={handleAdd} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="title">Event Title</Label>
+                <Input id="title" required value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. BBQ Night Special" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="desc">Description</Label>
+                <Textarea id="desc" required value={form.description} onChange={(e) => set("description", e.target.value)} placeholder="Describe the event..." rows={3} />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="date">Date</Label>
+                  <Input id="date" type="date" required value={form.date} onChange={(e) => set("date", e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="time">Time</Label>
+                  <Input id="time" required value={form.time} onChange={(e) => set("time", e.target.value)} placeholder="e.g. 6:00 PM" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="loc">Location</Label>
+                <Input id="loc" required value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="e.g. The Grand Arena, Lagos" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="cat">Category</Label>
+                  <Input id="cat" value={form.category} onChange={(e) => set("category", e.target.value)} placeholder="BBQ" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="img">Image URL</Label>
+                  <Input id="img" value={form.image} onChange={(e) => set("image", e.target.value)} placeholder="https://..." />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="reg">Regular Price (₦)</Label>
+                  <Input id="reg" type="number" required value={form.regular} onChange={(e) => set("regular", e.target.value)} placeholder="5000" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="vipPrice">VIP Price (₦)</Label>
+                  <Input id="vipPrice" type="number" required value={form.vip} onChange={(e) => set("vip", e.target.value)} placeholder="15000" />
+                </div>
+              </div>
+              <Button variant="hero" size="lg" type="submit" className="w-full">
+                <Plus className="h-4 w-4" /> Add Event
+              </Button>
+            </form>
+          </div>
+        </motion.div>
+
+        {/* Events List */}
+        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+          <h2 className="font-display text-xl font-bold text-foreground mb-4">All Events ({allEvents.length})</h2>
+          <div className="space-y-3 max-h-[700px] overflow-y-auto pr-2">
+            {allEvents.map((event) => {
+              const isCustom = customs.some((c) => c.id === event.id);
+              return (
+                <div key={event.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 transition-all hover:shadow-sm">
+                  <img src={event.image} alt={event.title} className="h-14 w-14 rounded-lg object-cover shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-foreground truncate">{event.title}</p>
+                    <p className="text-xs text-muted-foreground">{event.date} · {event.location}</p>
+                    <div className="flex gap-2 mt-1">
+                      <Badge variant="outline" className="text-[10px]">{event.category}</Badge>
+                      {isCustom && <Badge className="text-[10px] bg-primary/10 text-primary border-0">Custom</Badge>}
+                    </div>
+                  </div>
+                  {isCustom && (
+                    <Button variant="ghost" size="icon" className="text-destructive hover:bg-destructive/10 shrink-0" onClick={() => handleDelete(event.id)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
