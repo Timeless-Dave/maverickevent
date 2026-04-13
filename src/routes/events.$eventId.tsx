@@ -4,7 +4,9 @@ import { Calendar, MapPin, Clock, ArrowLeft, Ticket, Users } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CountdownTimer } from "@/components/CountdownTimer";
+import { TicketModal } from "@/components/TicketModal";
 import { getEventByIdFromStore } from "@/lib/events-store";
+import { useState } from "react";
 
 export const Route = createFileRoute("/events/$eventId")({
   loader: ({ params }) => {
