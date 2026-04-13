@@ -87,6 +87,23 @@ function ContactPage() {
           )}
         </motion.div>
       </div>
+
+      {/* Google Map */}
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-12">
+        <h2 className="font-display text-2xl font-bold text-foreground mb-4 text-center">Find Us</h2>
+        <div className="rounded-xl overflow-hidden border border-border aspect-[16/9] md:aspect-[21/9]">
+          <iframe
+            title="Maverick Grills Location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.46310582427!2d3.1191397!3d6.548055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </motion.div>
     </div>
   );
 }
