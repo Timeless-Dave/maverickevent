@@ -1,18 +1,20 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Mail, Phone } from "lucide-react";
+import { Flame, Mail, Phone } from "lucide-react";
 
 export function Footer() {
+  const year = 2026;
+
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <Sparkles className="h-6 w-6 text-primary" />
-              <span className="font-display text-lg font-bold gradient-text">Marvel Girls</span>
+              <Flame className="h-6 w-6 text-primary" />
+              <span className="font-display text-lg font-bold gradient-text uppercase">Maverick Grills</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Creating unforgettable experiences for bold, beautiful women who dare to shine.
+              Premium grill events and unforgettable food experiences for everyone who loves great flavors.
             </p>
           </div>
 
@@ -28,8 +30,8 @@ export function Footer() {
           <div>
             <h4 className="font-display text-sm font-semibold mb-4 text-foreground">Contact</h4>
             <div className="space-y-2 text-sm text-muted-foreground">
-              <p className="flex items-center gap-2"><Mail className="h-4 w-4" /> hello@marvelgirls.com</p>
-              <p className="flex items-center gap-2"><Phone className="h-4 w-4" /> +234 800 MARVEL</p>
+              <p className="flex items-center gap-2"><Mail className="h-4 w-4" />{" "}hello@maverickgrills.com</p>
+              <p className="flex items-center gap-2"><Phone className="h-4 w-4" />{" "}+234 800 MAVERICK</p>
             </div>
           </div>
 
@@ -52,7 +54,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Marvel Girls. All rights reserved. Made with 💖
+          &copy; {year} Maverick Grills. All rights reserved.
         </div>
       </div>
     </footer>

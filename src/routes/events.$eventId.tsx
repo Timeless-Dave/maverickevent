@@ -14,9 +14,9 @@ export const Route = createFileRoute("/events/$eventId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.title ?? "Event"} — Marvel Girls` },
+      { title: `${loaderData?.title ?? "Event"} — Maverick Grills` },
       { name: "description", content: loaderData?.description?.slice(0, 155) ?? "" },
-      { property: "og:title", content: `${loaderData?.title ?? "Event"} — Marvel Girls` },
+      { property: "og:title", content: `${loaderData?.title ?? "Event"} — Maverick Grills` },
       { property: "og:description", content: loaderData?.description?.slice(0, 155) ?? "" },
     ],
   }),
@@ -37,7 +37,6 @@ function EventDetailPage() {
 
   return (
     <div>
-      {/* Hero Banner */}
       <div className="relative h-[50vh] min-h-[400px]">
         <img src={event.image} alt={event.title} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />

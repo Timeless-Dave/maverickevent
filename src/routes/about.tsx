@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Heart, Sparkles, Target, Users } from "lucide-react";
+import { Flame, Award, Target, Users } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Marvel Girls" },
-      { name: "description", content: "Learn about Marvel Girls — creating extraordinary events for bold women." },
-      { property: "og:title", content: "About Us — Marvel Girls" },
-      { property: "og:description", content: "Learn about Marvel Girls — creating extraordinary events for bold women." },
+      { title: "About Us — Maverick Grills" },
+      { name: "description", content: "Learn about Maverick Grills — premium grill events and unforgettable food experiences." },
+      { property: "og:title", content: "About Us — Maverick Grills" },
+      { property: "og:description", content: "Learn about Maverick Grills — premium grill events and unforgettable food experiences." },
     ],
   }),
   component: AboutPage,
@@ -22,9 +22,9 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-white/70 text-sm font-semibold uppercase tracking-wider">Our Story</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mt-3">About Marvel Girls</h1>
+            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mt-3 uppercase">About Maverick Grills</h1>
             <p className="text-white/80 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-              We're on a mission to create spaces where women feel empowered, celebrated, and connected through extraordinary experiences.
+              We're on a mission to bring people together through the art of grilling — bold flavors, great company, and unforgettable experiences.
             </p>
           </motion.div>
         </div>
@@ -34,10 +34,10 @@ function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Sparkles, title: "Bold & Beautiful", desc: "We celebrate femininity in all its forms — bold, creative, and unapologetically confident." },
-            { icon: Heart, title: "Community First", desc: "Every event is designed to foster genuine connections and lasting friendships." },
-            { icon: Target, title: "Excellence Always", desc: "From planning to execution, we deliver nothing short of extraordinary experiences." },
-            { icon: Users, title: "Empowerment", desc: "We create platforms for women to network, grow, and inspire one another." },
+            { icon: Flame, title: "Bold Flavors", desc: "We celebrate the art of fire and smoke — crafting bold, unforgettable flavors at every event." },
+            { icon: Users, title: "Community First", desc: "Every event is designed to bring people together over great food and genuine connections." },
+            { icon: Target, title: "Excellence Always", desc: "From sourcing premium ingredients to execution, we deliver nothing short of extraordinary." },
+            { icon: Award, title: "Premium Quality", desc: "We set the standard for grill events with world-class chefs, venues, and experiences." },
           ].map((v, i) => (
             <motion.div
               key={v.title}
@@ -63,13 +63,13 @@ function AboutPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">Our Journey</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Marvel Girls was born from a simple idea: what if events could be more than just gatherings? What if they could be transformative experiences that celebrate the power, beauty, and brilliance of women?
+              Maverick Grills was born from a simple idea: what if food events could be more than just meals? What if they could be transformative experiences that celebrate the craft of grilling and the joy of eating together?
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Since our first event in 2022, we've grown into one of the most recognized event brands for women. From intimate brunches to grand festivals, every Marvel Girls experience is crafted with intention, love, and attention to detail.
+              Since our first cookout in 2022, we've grown into one of the most recognized grill event brands. From intimate steak dinners to massive BBQ festivals, every Maverick Grills experience is crafted with passion, precision, and the finest ingredients.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Today, we've hosted over 50 events, bringing together more than 10,000 amazing women from all walks of life. And this is just the beginning.
+              Today, we've hosted over 50 events, bringing together more than 10,000 food lovers from all walks of life. And this is just the beginning.
             </p>
           </motion.div>
         </div>

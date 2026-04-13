@@ -9,10 +9,10 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/events")({
   head: () => ({
     meta: [
-      { title: "Events — Marvel Girls" },
-      { name: "description", content: "Browse all Marvel Girls events. Find your next unforgettable experience." },
-      { property: "og:title", content: "Events — Marvel Girls" },
-      { property: "og:description", content: "Browse all Marvel Girls events." },
+      { title: "Events — Maverick Grills" },
+      { name: "description", content: "Browse all Maverick Grills events. Find your next unforgettable food experience." },
+      { property: "og:title", content: "Events — Maverick Grills" },
+      { property: "og:description", content: "Browse all Maverick Grills events." },
     ],
   }),
   component: EventsPage,
@@ -38,7 +38,7 @@ function EventsPage() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
         <span className="text-primary text-sm font-semibold uppercase tracking-wider">Discover</span>
         <h1 className="font-display text-4xl md:text-5xl font-bold mt-2 text-foreground">All Events</h1>
-        <p className="text-muted-foreground mt-3 max-w-lg mx-auto">Find your next unforgettable experience</p>
+        <p className="text-muted-foreground mt-3 max-w-lg mx-auto">Find your next unforgettable food experience</p>
       </motion.div>
 
       <div className="flex flex-col md:flex-row gap-4 mb-10">

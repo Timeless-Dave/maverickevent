@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowLeft, Check, Ticket, QrCode } from "lucide-react";
@@ -13,8 +13,8 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Checkout — Marvel Girls" },
-      { name: "description", content: "Purchase your tickets for Marvel Girls events." },
+      { title: "Checkout — Maverick Grills" },
+      { name: "description", content: "Purchase your tickets for Maverick Grills events." },
     ],
   }),
   component: CheckoutPage,
