@@ -4,11 +4,11 @@ import { Calendar, MapPin, Clock, ArrowLeft, Ticket, Users } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CountdownTimer } from "@/components/CountdownTimer";
-import { getEventById } from "@/lib/events-data";
+import { getEventByIdFromStore } from "@/lib/events-store";
 
 export const Route = createFileRoute("/events/$eventId")({
   loader: ({ params }) => {
-    const event = getEventById(params.eventId);
+    const event = getEventByIdFromStore(params.eventId);
     if (!event) throw notFound();
     return event;
   },

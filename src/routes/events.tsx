@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { EventCard } from "@/components/EventCard";
-import { events } from "@/lib/events-data";
+import { getAllEvents } from "@/lib/events-store";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/events")({
@@ -19,14 +19,15 @@ export const Route = createFileRoute("/events")({
 });
 
 function EventsPage() {
+  const allEvents = getAllEvents();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
 
-  const categories = ["All", ...Array.from(new Set(events.map(e => e.category)))];
+  const categories = ["All", ...Array.from(new Set(allEvents.map(e => e.category)))];
   const statuses = ["All", "upcoming", "ongoing", "past"];
 
-  const filtered = events.filter(e => {
+  const filtered = allEvents.filter(e => {
     if (search && !e.title.toLowerCase().includes(search.toLowerCase())) return false;
     if (category !== "All" && e.category !== category) return false;
     if (status !== "All" && e.status !== status) return false;

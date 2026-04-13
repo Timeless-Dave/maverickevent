@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { ArrowLeft, Check, Ticket, QrCode } from "lucide-react";
+import { ArrowLeft, Check, Ticket } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getEventById } from "@/lib/events-data";
+import { getEventByIdFromStore } from "@/lib/events-store";
 
 export const Route = createFileRoute("/checkout")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/checkout")({
 
 function CheckoutPage() {
   const { eventId } = Route.useSearch();
-  const event = eventId ? getEventById(eventId) : undefined;
+  const event = eventId ? getEventByIdFromStore(eventId) : undefined;
   const [step, setStep] = useState<'form' | 'confirmation'>('form');
   const [ticketId, setTicketId] = useState("");
   const [form, setForm] = useState({ name: "", email: "", phone: "", tier: "regular", quantity: 1 });
@@ -59,9 +60,15 @@ function CheckoutPage() {
           <p className="mt-2 text-muted-foreground">Your tickets have been reserved.</p>
 
           <div className="mt-8 rounded-xl bg-secondary/50 p-6 text-left space-y-3">
-            <div className="flex items-center gap-3">
-              <QrCode className="h-12 w-12 text-primary" />
-              <div>
+            <div className="flex flex-col items-center gap-3">
+              <QRCodeSVG
+                value={`MAVERICK-GRILLS|${ticketId}|${event.id}|${form.name}`}
+                size={140}
+                bgColor="transparent"
+                fgColor="currentColor"
+                className="text-foreground"
+              />
+              <div className="text-center">
                 <p className="text-xs text-muted-foreground">Ticket ID</p>
                 <p className="font-mono text-lg font-bold text-primary">{ticketId}</p>
               </div>
