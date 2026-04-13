@@ -92,7 +92,7 @@ function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-20">
-      <Link to={`/events/${eventId}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary text-sm mb-6 transition-colors">
+      <Link to="/events/$eventId" params={{ eventId }} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary text-sm mb-6 transition-colors">
         <ArrowLeft className="h-4 w-4" /> Back to event
       </Link>
 
