@@ -119,12 +119,12 @@
   --chart-5: oklch(0.6 0.15 35);
   --sidebar: oklch(0.97 0.002 60);
   --sidebar-foreground: oklch(0.12 0.01 60);
-  --sidebar-primary: oklch(0.65 0.2 30);
-  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.75 0.15 75);
+  --sidebar-primary-foreground: oklch(0.15 0.05 75);
   --sidebar-accent: oklch(0.94 0.01 60);
-  --sidebar-accent-foreground: oklch(0.25 0.05 30);
+  --sidebar-accent-foreground: oklch(0.3 0.05 75);
   --sidebar-border: oklch(0.91 0.01 60);
-  --sidebar-ring: oklch(0.65 0.2 30);
+  --sidebar-ring: oklch(0.75 0.15 75);
 }
 
 .dark {
