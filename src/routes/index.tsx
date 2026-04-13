@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Star, Users, Calendar } from "lucide-react";
+import { ArrowRight, Flame, Star, Users, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventCard } from "@/components/EventCard";
 import { CountdownTimer } from "@/components/CountdownTimer";
@@ -31,13 +31,13 @@ function HomePage() {
             className="max-w-2xl"
           >
             <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm mb-6">
-              <Sparkles className="h-4 w-4" /> Bold Events. Unforgettable Moments.
+              <Flame className="h-4 w-4" /> Fire Up Your Taste Buds.
             </span>
-            <h1 className="font-display text-4xl font-extrabold text-white md:text-6xl lg:text-7xl leading-[1.1] mb-6">
-              Where Queens<br />Come to <span className="italic">Shine</span>
+            <h1 className="font-display text-4xl font-extrabold text-white md:text-6xl lg:text-7xl leading-[1.1] mb-6 uppercase">
+              Where Flavor<br />Meets <span className="italic">Fire</span>
             </h1>
             <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-lg">
-              Marvel Girls curates extraordinary events that celebrate bold femininity, creativity, and community. Join thousands of amazing women.
+              Maverick Grills hosts premium BBQ events, grill festivals, and unforgettable food experiences. Join thousands of food lovers at our next event.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button variant="gold" size="xl" asChild>
@@ -72,7 +72,7 @@ function HomePage() {
             { icon: Calendar, value: "50+", label: "Events Hosted" },
             { icon: Users, value: "10K+", label: "Attendees" },
             { icon: Star, value: "4.9", label: "Avg Rating" },
-            { icon: Sparkles, value: "100%", label: "Satisfaction" },
+            { icon: Flame, value: "100%", label: "Satisfaction" },
           ].map((s) => (
             <motion.div
               key={s.label}
@@ -119,8 +119,8 @@ function HomePage() {
       <section className="bg-secondary/50">
         <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
           <div className="text-center mb-12">
-            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Love Letters</span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">What Our Queens Say</h2>
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Reviews</span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">What Our Customers Say</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {testimonials.map((t, i) => (

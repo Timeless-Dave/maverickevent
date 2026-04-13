@@ -10,10 +10,10 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — Marvel Girls" },
-      { name: "description", content: "Get in touch with Marvel Girls. We'd love to hear from you." },
-      { property: "og:title", content: "Contact Us — Marvel Girls" },
-      { property: "og:description", content: "Get in touch with Marvel Girls." },
+      { title: "Contact Us — Maverick Grills" },
+      { name: "description", content: "Get in touch with Maverick Grills. We'd love to hear from you." },
+      { property: "og:title", content: "Contact Us — Maverick Grills" },
+      { property: "og:description", content: "Get in touch with Maverick Grills." },
     ],
   }),
   component: ContactPage,
@@ -38,8 +38,8 @@ function ContactPage() {
       <div className="grid gap-10 lg:grid-cols-5">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 space-y-6">
           {[
-            { icon: Mail, label: "Email", value: "hello@marvelgirls.com" },
-            { icon: Phone, label: "Phone", value: "+234 800 MARVEL" },
+            { icon: Mail, label: "Email", value: "hello@maverickgrills.com" },
+            { icon: Phone, label: "Phone", value: "+234 800 MAVERICK" },
             { icon: MapPin, label: "Location", value: "Lagos, Nigeria" },
           ].map((c) => (
             <div key={c.label} className="flex items-start gap-4 p-4 rounded-xl bg-card border border-border/50">
@@ -61,7 +61,7 @@ function ContactPage() {
                 <Send className="h-7 w-7 text-white" />
               </div>
               <h2 className="font-display text-2xl font-bold text-foreground">Message Sent!</h2>
-              <p className="text-muted-foreground mt-2">We'll get back to you soon. 💖</p>
+              <p className="text-muted-foreground mt-2">We'll get back to you soon.</p>
               <Button className="mt-6" onClick={() => setSent(false)}>Send Another</Button>
             </div>
           ) : (

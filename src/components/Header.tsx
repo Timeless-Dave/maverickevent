@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -19,9 +19,9 @@ export function Header() {
     <header className="sticky top-0 z-50 glass">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
         <Link to="/" className="flex items-center gap-2 group">
-          <Sparkles className="h-7 w-7 text-primary transition-transform group-hover:rotate-12" />
-          <span className="font-display text-xl font-bold gradient-text tracking-tight">
-            Marvel Girls
+          <Flame className="h-7 w-7 text-primary transition-transform group-hover:rotate-12" />
+          <span className="font-display text-xl font-bold gradient-text tracking-tight uppercase">
+            Maverick Grills
           </span>
         </Link>
 
