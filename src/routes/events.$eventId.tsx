@@ -1,0 +1,135 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { Calendar, MapPin, Clock, ArrowLeft, Ticket, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { CountdownTimer } from "@/components/CountdownTimer";
+import { getEventById } from "@/lib/events-data";
+
+export const Route = createFileRoute("/events/$eventId")({
+  loader: ({ params }) => {
+    const event = getEventById(params.eventId);
+    if (!event) throw notFound();
+    return event;
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.title ?? "Event"} — Marvel Girls` },
+      { name: "description", content: loaderData?.description?.slice(0, 155) ?? "" },
+      { property: "og:title", content: `${loaderData?.title ?? "Event"} — Marvel Girls` },
+      { property: "og:description", content: loaderData?.description?.slice(0, 155) ?? "" },
+    ],
+  }),
+  component: EventDetailPage,
+  notFoundComponent: () => (
+    <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="text-center">
+        <h1 className="font-display text-4xl font-bold gradient-text">Event Not Found</h1>
+        <p className="mt-2 text-muted-foreground">This event doesn't exist or has been removed.</p>
+        <Button className="mt-6" asChild><Link to="/events">Browse Events</Link></Button>
+      </div>
+    </div>
+  ),
+});
+
+function EventDetailPage() {
+  const event = Route.useLoaderData();
+
+  return (
+    <div>
+      {/* Hero Banner */}
+      <div className="relative h-[50vh] min-h-[400px]">
+        <img src={event.image} alt={event.title} className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+          <div className="mx-auto max-w-5xl">
+            <Link to="/events" className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-4 transition-colors">
+              <ArrowLeft className="h-4 w-4" /> Back to Events
+            </Link>
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <Badge className="bg-primary text-primary-foreground border-0">{event.category}</Badge>
+              <Badge className="bg-white/20 text-white border-0 backdrop-blur-sm capitalize">{event.status}</Badge>
+            </div>
+            <h1 className="font-display text-3xl md:text-5xl font-bold text-white">{event.title}</h1>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-16">
+        <div className="grid gap-10 lg:grid-cols-3">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="lg:col-span-2">
+            {event.status === "upcoming" && (
+              <div className="mb-8">
+                <p className="text-sm font-medium text-muted-foreground mb-3 uppercase tracking-wider">Event Starts In</p>
+                <CountdownTimer targetDate={event.date} />
+              </div>
+            )}
+
+            <div className="space-y-4 text-sm text-muted-foreground mb-8">
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
+                <Calendar className="h-5 w-5 text-primary" />
+                <span>{new Date(event.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
+              </div>
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
+                <Clock className="h-5 w-5 text-primary" />
+                <span>{event.time}</span>
+              </div>
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
+                <MapPin className="h-5 w-5 text-primary" />
+                <span>{event.location}</span>
+              </div>
+            </div>
+
+            <h2 className="font-display text-xl font-bold text-foreground mb-4">About This Event</h2>
+            <p className="text-muted-foreground leading-relaxed">{event.description}</p>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+            <div className="sticky top-24 rounded-xl border border-border bg-card p-6 shadow-lg">
+              <h3 className="font-display text-lg font-bold text-foreground mb-1 flex items-center gap-2">
+                <Ticket className="h-5 w-5 text-primary" /> Tickets
+              </h3>
+              <p className="text-xs text-muted-foreground mb-5">Select your ticket tier</p>
+
+              <div className="space-y-3 mb-6">
+                {event.prices.free !== undefined && (
+                  <div className="flex items-center justify-between rounded-lg border border-border p-3 hover:border-primary/50 transition-colors">
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">Free</p>
+                      <p className="text-xs text-muted-foreground">Basic access</p>
+                    </div>
+                    <span className="font-bold text-primary">Free</span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between rounded-lg border border-border p-3 hover:border-primary/50 transition-colors">
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Regular</p>
+                    <p className="text-xs text-muted-foreground">Standard access</p>
+                  </div>
+                  <span className="font-bold text-primary">₦{event.prices.regular.toLocaleString()}</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border-2 border-gold/50 bg-gold/5 p-3">
+                  <div>
+                    <p className="text-sm font-semibold text-foreground flex items-center gap-1">VIP <Users className="h-3 w-3 text-gold" /></p>
+                    <p className="text-xs text-muted-foreground">Premium experience</p>
+                  </div>
+                  <span className="font-bold text-gold">₦{event.prices.vip.toLocaleString()}</span>
+                </div>
+              </div>
+
+              {event.status !== "past" ? (
+                <Button variant="hero" size="lg" className="w-full" asChild>
+                  <Link to="/checkout" search={{ eventId: event.id }}>Buy Tickets</Link>
+                </Button>
+              ) : (
+                <Button variant="secondary" size="lg" className="w-full" disabled>
+                  Event Ended
+                </Button>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
