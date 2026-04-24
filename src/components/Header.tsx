@@ -8,9 +8,9 @@ import logo from "@/assets/maverick-logo.jpg";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/events", label: "Events" },
-  { to: "/about", label: "About Us" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
-  { to: "/admin", label: "Admin Panel" },
+  { to: "/admin", label: "Admin" },
 ] as const;
 
 export function Header() {
@@ -27,7 +27,7 @@ export function Header() {
             loading="eager"
             decoding="async"
             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-            className="h-11 w-auto md:h-14 object-contain transition-transform group-hover:scale-105"
+            className="h-11 w-11 md:h-14 md:w-14 rounded-full object-cover ring-2 ring-primary/40 shadow-md shadow-primary/20 transition-transform group-hover:scale-105"
           />
           <span className="font-display text-base md:text-xl font-bold gradient-text tracking-tight uppercase hidden sm:inline">
             Maverick Experiences
