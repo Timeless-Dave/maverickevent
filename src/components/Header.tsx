@@ -1,8 +1,9 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Flame } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import logo from "@/assets/maverick-logo.jpg";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -19,10 +20,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 glass">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
-        <Link to="/" className="flex items-center gap-2 group">
-          <Flame className="h-7 w-7 text-primary transition-transform group-hover:rotate-12" />
-          <span className="font-display text-xl font-bold gradient-text tracking-tight uppercase">
-            Maverick Grills
+        <Link to="/" className="flex items-center gap-3 group mr-6 animate-fade-in">
+          <img
+            src={logo}
+            alt="Maverick Experiences logo"
+            className="h-10 w-auto md:h-12 object-contain transition-transform group-hover:scale-105"
+          />
+          <span className="font-display text-lg md:text-xl font-bold gradient-text tracking-tight uppercase hidden sm:inline">
+            Maverick Experiences
           </span>
         </Link>
 
