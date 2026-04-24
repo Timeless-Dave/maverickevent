@@ -86,7 +86,7 @@ function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-[180px] md:w-[260px] h-auto object-contain rounded-2xl shadow-lg"
+            className="w-[260px] md:w-[380px] h-auto object-contain rounded-2xl shadow-lg"
           />
         </div>
       </section>
