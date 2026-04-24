@@ -67,7 +67,7 @@ export function Footer() {
                 aria-label="Facebook — Maverick Family"
                 className="rounded-lg p-2 text-muted-foreground transition-all hover:bg-primary/10 hover:text-primary hover:scale-110"
               >
-                <Facebook className="h-5 w-5" />
+                <FacebookIcon className="h-5 w-5" />
               </a>
               <a
                 href={WHATSAPP_URL}

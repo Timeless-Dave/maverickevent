@@ -47,7 +47,7 @@ function ContactPage() {
             { icon: Mail, label: "Email", value: "Contactmaverickgrills@gmail.com", href: "mailto:Contactmaverickgrills@gmail.com" },
             { icon: Phone, label: "Phone", value: "08064544333", href: "tel:+2348064544333" },
             { icon: MessageCircle, label: "WhatsApp", value: "Chat with us on WhatsApp", href: "https://wa.me/2348064544333?text=" + encodeURIComponent("Hello, I'm interested in your services. I would like to make an inquiry."), external: true },
-            { icon: Facebook, label: "Facebook", value: "Maverick Family", href: "https://www.facebook.com/maverickfamily", external: true },
+            { icon: FacebookIcon, label: "Facebook", value: "Maverick Family", href: "https://www.facebook.com/maverickfamily", external: true },
             { icon: MapPin, label: "Location", value: "Lagos, Nigeria" },
           ].map((c) => {
             const Wrapper: any = c.href ? "a" : "div";
