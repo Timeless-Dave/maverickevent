@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MessageCircle } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import logo from "@/assets/maverick-logo.jpg";
 
 const FacebookIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
     <path d="M22 12.07C22 6.51 17.52 2 12 2S2 6.51 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.02H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.91h-2.33V22c4.78-.75 8.44-4.91 8.44-9.93z"/>
   </svg>
 );
-import logo from "@/assets/maverick-logo.jpg";
 
 const WHATSAPP_URL = "https://wa.me/2348064544333?text=" + encodeURIComponent("Hello, I'm interested in your services. I would like to make an inquiry.");
 
@@ -22,7 +23,7 @@ export function Footer() {
               <img
                 src={logo}
                 alt="Maverick Experiences logo"
-                className="h-10 w-auto object-contain"
+                className="h-10 w-10 rounded-full object-cover ring-2 ring-primary/40 shadow-sm shadow-primary/20"
                 loading="lazy"
                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
               />
@@ -60,15 +61,22 @@ export function Footer() {
           <div>
             <h4 className="font-display text-sm font-semibold mb-4 text-foreground">Follow Us</h4>
             <div className="flex gap-3">
-              <a
-                href="https://www.facebook.com/maverickfamily"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook — Maverick Family"
-                className="rounded-lg p-2 text-muted-foreground transition-all hover:bg-primary/10 hover:text-primary hover:scale-110"
-              >
-                <FacebookIcon className="h-5 w-5" />
-              </a>
+              <TooltipProvider delayDuration={200}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <a
+                      href="https://www.facebook.com/maverickfamily"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Follow us on Facebook"
+                      className="rounded-lg p-2 text-muted-foreground transition-all hover:bg-primary/10 hover:text-primary hover:scale-110"
+                    >
+                      <FacebookIcon className="h-5 w-5" />
+                    </a>
+                  </TooltipTrigger>
+                  <TooltipContent>Follow us on Facebook</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
