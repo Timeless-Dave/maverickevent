@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Facebook, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,22 +36,34 @@ function ContactPage() {
       </motion.div>
 
       <div className="grid gap-10 lg:grid-cols-5">
-        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 space-y-6">
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 space-y-4">
           {[
-            { icon: Mail, label: "Email", value: "hello@maverickgrills.com" },
-            { icon: Phone, label: "Phone", value: "+234 800 MAVERICK" },
+            { icon: Mail, label: "Email", value: "Contactmaverickgrills@gmail.com", href: "mailto:Contactmaverickgrills@gmail.com" },
+            { icon: Phone, label: "Phone", value: "08064544333", href: "tel:+2348064544333" },
+            { icon: MessageCircle, label: "WhatsApp", value: "Chat with us on WhatsApp", href: "https://wa.me/2348064544333?text=" + encodeURIComponent("Hello, I'm interested in your services. I would like to make an inquiry."), external: true },
+            { icon: Facebook, label: "Facebook", value: "Maverick Family", href: "https://www.facebook.com/maverickfamily", external: true },
             { icon: MapPin, label: "Location", value: "Lagos, Nigeria" },
-          ].map((c) => (
-            <div key={c.label} className="flex items-start gap-4 p-4 rounded-xl bg-card border border-border/50">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg gradient-primary shrink-0">
-                <c.icon className="h-5 w-5 text-white" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">{c.label}</p>
-                <p className="text-sm text-muted-foreground">{c.value}</p>
-              </div>
-            </div>
-          ))}
+          ].map((c) => {
+            const Wrapper: any = c.href ? "a" : "div";
+            const wrapperProps = c.href
+              ? { href: c.href, ...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
+              : {};
+            return (
+              <Wrapper
+                key={c.label}
+                {...wrapperProps}
+                className={`flex items-start gap-4 p-4 rounded-xl bg-card border border-border/50 ${c.href ? "hover:border-primary/40 hover:bg-card/80 transition-colors" : ""}`}
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg gradient-primary shrink-0">
+                  <c.icon className="h-5 w-5 text-white" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-foreground">{c.label}</p>
+                  <p className="text-sm text-muted-foreground break-all">{c.value}</p>
+                </div>
+              </Wrapper>
+            );
+          })}
         </motion.div>
 
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="lg:col-span-3">

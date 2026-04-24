@@ -20,13 +20,16 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 glass">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
-        <Link to="/" className="flex items-center gap-3 group mr-6 animate-fade-in">
+        <Link to="/" aria-label="Maverick Experiences — Home" className="flex items-center gap-3 group mr-4 md:mr-6 animate-fade-in shrink-0">
           <img
             src={logo}
             alt="Maverick Experiences logo"
-            className="h-10 w-auto md:h-12 object-contain transition-transform group-hover:scale-105"
+            loading="eager"
+            decoding="async"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+            className="h-11 w-auto md:h-14 object-contain transition-transform group-hover:scale-105"
           />
-          <span className="font-display text-lg md:text-xl font-bold gradient-text tracking-tight uppercase hidden sm:inline">
+          <span className="font-display text-base md:text-xl font-bold gradient-text tracking-tight uppercase hidden sm:inline">
             Maverick Experiences
           </span>
         </Link>
