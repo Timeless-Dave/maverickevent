@@ -75,6 +75,21 @@ function AboutPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Logo */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:py-20 flex justify-center">
+          <motion.img
+            src={logo}
+            alt="Maverick Experiences logo"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="w-[180px] md:w-[260px] h-auto object-contain rounded-2xl shadow-lg"
+          />
+        </div>
+      </section>
     </div>
   );
 }
