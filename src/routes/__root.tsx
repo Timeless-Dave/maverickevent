@@ -32,6 +32,11 @@ export const Route = createRootRoute({
       { property: "og:title", content: "Maverick Experiences — Events & Experiences" },
       { property: "og:description", content: "Premium grill events, BBQ experiences, and unforgettable food gatherings." },
       { property: "og:type", content: "website" },
+      { name: "twitter:title", content: "Maverick Experiences — Events & Experiences" },
+      { name: "twitter:description", content: "Premium grill events, BBQ experiences, and unforgettable food gatherings." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a8af978b-2cdc-4ea6-a9f7-4ced9e3b96d3/id-preview-f994ce02--40d80138-1efd-4b5d-8c35-2dd7a1dd16a9.lovable.app-1777025024310.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a8af978b-2cdc-4ea6-a9f7-4ced9e3b96d3/id-preview-f994ce02--40d80138-1efd-4b5d-8c35-2dd7a1dd16a9.lovable.app-1777025024310.png" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
