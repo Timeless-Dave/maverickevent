@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Flame, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import logo from "@/assets/maverick-logo.jpg";
 
 export function Footer() {
   const year = 2026;
@@ -10,8 +11,8 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <Flame className="h-6 w-6 text-primary" />
-              <span className="font-display text-lg font-bold gradient-text uppercase">Maverick Grills</span>
+              <img src={logo} alt="Maverick Experiences logo" className="h-8 w-auto object-contain" />
+              <span className="font-display text-lg font-bold gradient-text uppercase">Maverick Experiences</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Premium grill events and unforgettable food experiences for everyone who loves great flavors.
@@ -54,7 +55,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
-          &copy; {year} Maverick Grills. All rights reserved.
+          &copy; {year} Maverick Experiences. All rights reserved.
         </div>
       </div>
     </footer>

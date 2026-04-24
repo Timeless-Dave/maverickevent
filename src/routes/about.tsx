@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Flame, Award, Target, Users } from "lucide-react";
+import logo from "@/assets/maverick-logo.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Maverick Grills" },
-      { name: "description", content: "Learn about Maverick Grills — premium grill events and unforgettable food experiences." },
-      { property: "og:title", content: "About Us — Maverick Grills" },
-      { property: "og:description", content: "Learn about Maverick Grills — premium grill events and unforgettable food experiences." },
+      { title: "About Us — Maverick Experiences" },
+      { name: "description", content: "Learn about Maverick Experiences — premium grill events and unforgettable food experiences." },
+      { property: "og:title", content: "About Us — Maverick Experiences" },
+      { property: "og:description", content: "Learn about Maverick Experiences — premium grill events and unforgettable food experiences." },
     ],
   }),
   component: AboutPage,
@@ -22,7 +23,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-white/70 text-sm font-semibold uppercase tracking-wider">Our Story</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mt-3 uppercase">About Maverick Grills</h1>
+            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mt-3 uppercase">About Maverick Experiences</h1>
             <p className="text-white/80 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
               We're on a mission to bring people together through the art of grilling — bold flavors, great company, and unforgettable experiences.
             </p>

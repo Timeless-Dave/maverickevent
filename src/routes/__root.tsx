@@ -27,9 +27,9 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Maverick Grills — Events & Experiences" },
+      { title: "Maverick Experiences — Events & Experiences" },
       { name: "description", content: "Premium grill events, BBQ experiences, and unforgettable food gatherings." },
-      { property: "og:title", content: "Maverick Grills — Events & Experiences" },
+      { property: "og:title", content: "Maverick Experiences — Events & Experiences" },
       { property: "og:description", content: "Premium grill events, BBQ experiences, and unforgettable food gatherings." },
       { property: "og:type", content: "website" },
     ],
