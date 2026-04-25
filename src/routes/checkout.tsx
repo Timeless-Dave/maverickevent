@@ -14,8 +14,8 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Checkout — Maverick Grills" },
-      { name: "description", content: "Purchase your tickets for Maverick Grills events." },
+      { title: "Checkout — Maverick Event" },
+      { name: "description", content: "Purchase your tickets for Maverick Event events." },
     ],
   }),
   component: CheckoutPage,

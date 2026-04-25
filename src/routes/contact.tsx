@@ -16,10 +16,10 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — Maverick Grills" },
-      { name: "description", content: "Get in touch with Maverick Grills. We'd love to hear from you." },
-      { property: "og:title", content: "Contact Us — Maverick Grills" },
-      { property: "og:description", content: "Get in touch with Maverick Grills." },
+      { title: "Contact Us — Maverick Event" },
+      { name: "description", content: "Get in touch with Maverick Event. We'd love to hear from you." },
+      { property: "og:title", content: "Contact Us — Maverick Event" },
+      { property: "og:description", content: "Get in touch with Maverick Event." },
     ],
   }),
   component: ContactPage,
@@ -111,7 +111,7 @@ function ContactPage() {
         <h2 className="font-display text-2xl font-bold text-foreground mb-4 text-center">Find Us</h2>
         <div className="rounded-xl overflow-hidden border border-border aspect-[16/9] md:aspect-[21/9]">
           <iframe
-            title="Maverick Grills Location"
+            title="Maverick Event Location"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.46310582427!2d3.1191397!3d6.548055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
             width="100%"
             height="100%"

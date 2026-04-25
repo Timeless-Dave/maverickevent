@@ -97,25 +97,25 @@ export const events: EventData[] = [
 export const testimonials = [
   {
     name: "James Adeyemi",
-    text: "Maverick Grills events are always top-notch! The food, the energy, the people — everything is always on point. Can't wait for the next one!",
+    text: "Maverick Event events are always top-notch! The food, the energy, the people — everything is always on point. Can't wait for the next one!",
     event: "BBQ Night 2025",
     avatar: "JA",
   },
   {
     name: "Sarah Okafor",
-    text: "The Grill Fest changed my weekends. I met amazing people and discovered flavors I never knew existed. Maverick Grills delivers every time!",
+    text: "The Grill Fest changed my weekends. I met amazing people and discovered flavors I never knew existed. Maverick Event delivers every time!",
     event: "Grill Fest 2025",
     avatar: "SO",
   },
   {
     name: "David Hassan",
-    text: "From the seamless ticket purchase to the incredible food itself, everything was flawless. Maverick Grills knows how to throw a legendary event.",
+    text: "From the seamless ticket purchase to the incredible food itself, everything was flawless. Maverick Event knows how to throw a legendary event.",
     event: "Steak Masterclass 2025",
     avatar: "DH",
   },
   {
     name: "Grace Nwosu",
-    text: "I've attended every Maverick Grills event this year. Each one is unique and perfectly executed. The attention to detail is unmatched!",
+    text: "I've attended every Maverick Event event this year. Each one is unique and perfectly executed. The attention to detail is unmatched!",
     event: "Summer Cookout 2025",
     avatar: "GN",
   },

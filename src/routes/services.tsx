@@ -10,9 +10,9 @@ import { EventBookingForm } from "@/components/EventBookingForm";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Plan Your Event — Maverick Experiences" },
+      { title: "Plan Your Event — Maverick Event" },
       { name: "description", content: "Full-service event planning: catering, decoration, venue, security, accommodation, MC, and more. Book your event in minutes." },
-      { property: "og:title", content: "Plan Your Event — Maverick Experiences" },
+      { property: "og:title", content: "Plan Your Event — Maverick Event" },
       { property: "og:description", content: "One-stop event planning and management. Plan, book and manage your event from start to finish." },
     ],
   }),
