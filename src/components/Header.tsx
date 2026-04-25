@@ -34,12 +34,12 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-1 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-primary/10 hover:text-primary ${
+              className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-primary/10 hover:text-primary lg:px-4 ${
                 location.pathname === link.to
                   ? "text-primary bg-primary/5"
                   : "text-muted-foreground"
@@ -50,9 +50,9 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 md:flex shrink-0">
           <ThemeToggle />
-          <Button variant="hero" size="default" asChild>
+          <Button variant="hero" size="default" asChild className="whitespace-nowrap">
             <Link to="/services">Book Event</Link>
           </Button>
         </div>
