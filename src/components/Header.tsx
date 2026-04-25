@@ -67,7 +67,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background px-4 pb-4 pt-2 md:hidden animate-fade-in">
+        <div className="border-t border-border bg-background px-4 pb-4 pt-2 lg:hidden animate-fade-in">
           {navLinks.map((link) => (
             <Link
               key={link.to}
