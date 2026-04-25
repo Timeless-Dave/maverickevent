@@ -92,8 +92,50 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Featured Events */}
+      {/* Services Overview */}
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+        <div className="text-center mb-12">
+          <span className="text-primary text-sm font-semibold uppercase tracking-wider">Our Services</span>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Everything Your Event Needs</h2>
+          <p className="text-muted-foreground mt-3 max-w-xl mx-auto">From the first idea to the final guest leaving — we handle every detail.</p>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: UtensilsCrossed, title: "Catering", desc: "Premium menus & top chefs" },
+            { icon: Sparkles, title: "Decoration", desc: "Themes, florals & lighting" },
+            { icon: Armchair, title: "Rentals", desc: "Chairs, tents, sound, more" },
+            { icon: Mic2, title: "MC / Host", desc: "Engaging professional hosts" },
+            { icon: Shield, title: "Security", desc: "Trained, vetted teams" },
+            { icon: MapPin, title: "Venue Sourcing", desc: "Perfect spaces, secured" },
+            { icon: BedDouble, title: "Accommodation", desc: "Hotels & guest apartments" },
+            { icon: Calendar, title: "Event Hosting", desc: "Full-event MC & coordination" },
+          ].map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.04 }}
+              className="rounded-2xl border border-border/60 bg-card p-5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all"
+            >
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl gradient-primary">
+                <s.icon className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="font-display text-base font-bold text-foreground">{s.title}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+        <div className="text-center mt-10">
+          <Button variant="hero" size="lg" asChild>
+            <Link to="/services">Plan Your Event <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Featured Events */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24 border-t border-border">
+
         <div className="text-center mb-12">
           <span className="text-primary text-sm font-semibold uppercase tracking-wider">Don't Miss Out</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Featured Events</h2>
