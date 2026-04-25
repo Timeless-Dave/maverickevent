@@ -22,12 +22,12 @@ export function Footer() {
             <Link to="/" className="flex items-center gap-2 mb-4">
               <img
                 src={logo}
-                alt="Maverick Experiences logo"
+                alt="Maverick Event logo"
                 className="h-10 w-10 rounded-full object-cover ring-2 ring-primary/40 shadow-sm shadow-primary/20"
                 loading="lazy"
                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
               />
-              <span className="font-display text-lg font-bold gradient-text uppercase">Maverick Experiences</span>
+              <span className="font-display text-lg font-bold gradient-text uppercase">Maverick Event</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Premium grill events and unforgettable food experiences for everyone who loves great flavors.
@@ -91,7 +91,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
-          &copy; {year} Maverick Experiences. All rights reserved.
+          &copy; {year} Maverick Event. All rights reserved.
         </div>
       </div>
     </footer>

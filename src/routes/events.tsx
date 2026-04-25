@@ -9,10 +9,10 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/events")({
   head: () => ({
     meta: [
-      { title: "Events — Maverick Grills" },
-      { name: "description", content: "Browse all Maverick Grills events. Find your next unforgettable food experience." },
-      { property: "og:title", content: "Events — Maverick Grills" },
-      { property: "og:description", content: "Browse all Maverick Grills events." },
+      { title: "Events — Maverick Event" },
+      { name: "description", content: "Browse all Maverick Event events. Find your next unforgettable food experience." },
+      { property: "og:title", content: "Events — Maverick Event" },
+      { property: "og:description", content: "Browse all Maverick Event events." },
     ],
   }),
   component: EventsPage,

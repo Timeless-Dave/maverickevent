@@ -6,10 +6,10 @@ import logo from "@/assets/maverick-logo.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Maverick Experiences" },
-      { name: "description", content: "Learn about Maverick Experiences — premium grill events and unforgettable food experiences." },
-      { property: "og:title", content: "About Us — Maverick Experiences" },
-      { property: "og:description", content: "Learn about Maverick Experiences — premium grill events and unforgettable food experiences." },
+      { title: "About Us — Maverick Event" },
+      { name: "description", content: "Learn about Maverick Event — premium grill events and unforgettable food experiences." },
+      { property: "og:title", content: "About Us — Maverick Event" },
+      { property: "og:description", content: "Learn about Maverick Event — premium grill events and unforgettable food experiences." },
     ],
   }),
   component: AboutPage,
@@ -23,7 +23,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-white/70 text-sm font-semibold uppercase tracking-wider">Our Story</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mt-3 uppercase">About Maverick Experiences</h1>
+            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mt-3 uppercase">About Maverick Event</h1>
             <p className="text-white/80 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
               We're on a mission to bring people together through the art of grilling — bold flavors, great company, and unforgettable experiences.
             </p>
@@ -64,10 +64,10 @@ function AboutPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">Our Journey</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Maverick Grills was born from a simple idea: what if food events could be more than just meals? What if they could be transformative experiences that celebrate the craft of grilling and the joy of eating together?
+              Maverick Event was born from a simple idea: what if food events could be more than just meals? What if they could be transformative experiences that celebrate the craft of grilling and the joy of eating together?
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Since our first cookout in 2022, we've grown into one of the most recognized grill event brands. From intimate steak dinners to massive BBQ festivals, every Maverick Grills experience is crafted with passion, precision, and the finest ingredients.
+              Since our first cookout in 2022, we've grown into one of the most recognized grill event brands. From intimate steak dinners to massive BBQ festivals, every Maverick Event experience is crafted with passion, precision, and the finest ingredients.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Today, we've hosted over 50 events, bringing together more than 10,000 food lovers from all walks of life. And this is just the beginning.
@@ -81,7 +81,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 md:py-20 flex justify-center">
           <motion.img
             src={logo}
-            alt="Maverick Experiences logo"
+            alt="Maverick Event logo"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

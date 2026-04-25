@@ -16,9 +16,9 @@ export const Route = createFileRoute("/events/$eventId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.title ?? "Event"} — Maverick Grills` },
+      { title: `${loaderData?.title ?? "Event"} — Maverick Event` },
       { name: "description", content: loaderData?.description?.slice(0, 155) ?? "" },
-      { property: "og:title", content: `${loaderData?.title ?? "Event"} — Maverick Grills` },
+      { property: "og:title", content: `${loaderData?.title ?? "Event"} — Maverick Event` },
       { property: "og:description", content: loaderData?.description?.slice(0, 155) ?? "" },
     ],
   }),
