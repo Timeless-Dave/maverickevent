@@ -34,12 +34,12 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-1 md:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-primary/10 hover:text-primary lg:px-4 ${
+              className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-primary/10 hover:text-primary ${
                 location.pathname === link.to
                   ? "text-primary bg-primary/5"
                   : "text-muted-foreground"
@@ -50,7 +50,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex shrink-0">
+        <div className="hidden items-center gap-3 lg:flex shrink-0">
           <ThemeToggle />
           <Button variant="hero" size="default" asChild className="whitespace-nowrap">
             <Link to="/services">Book Event</Link>
@@ -59,7 +59,7 @@ export function Header() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="rounded-lg p-2 text-foreground md:hidden hover:bg-primary/10 transition-colors"
+          className="rounded-lg p-2 text-foreground lg:hidden hover:bg-primary/10 transition-colors"
           aria-label="Toggle menu"
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
