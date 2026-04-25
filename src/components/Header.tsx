@@ -7,6 +7,7 @@ import logo from "@/assets/maverick-logo.jpg";
 
 const navLinks = [
   { to: "/", label: "Home" },
+  { to: "/services", label: "Plan Event" },
   { to: "/events", label: "Events" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -53,7 +54,7 @@ export function Header() {
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
           <Button variant="hero" size="default" asChild>
-            <Link to="/events">Get Tickets</Link>
+            <Link to="/services">Book Event</Link>
           </Button>
         </div>
 
@@ -85,7 +86,7 @@ export function Header() {
           <div className="mt-3 flex items-center gap-3">
             <ThemeToggle />
             <Button variant="hero" size="default" className="flex-1" asChild>
-              <Link to="/events" onClick={() => setOpen(false)}>Get Tickets</Link>
+              <Link to="/services" onClick={() => setOpen(false)}>Book Event</Link>
             </Button>
           </div>
         </div>

@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, Flame, Star, Users, Calendar } from "lucide-react";
+import {
+  ArrowRight, Flame, Star, Users, Calendar,
+  UtensilsCrossed, Sparkles, Armchair, Mic2, Shield, MapPin, BedDouble,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventCard } from "@/components/EventCard";
 import { CountdownTimer } from "@/components/CountdownTimer";
@@ -31,22 +34,22 @@ function HomePage() {
             className="max-w-2xl"
           >
             <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm mb-6">
-              <Flame className="h-4 w-4" /> Fire Up Your Taste Buds.
+              <Sparkles className="h-4 w-4" /> One-Stop Event Planning
             </span>
             <h1 className="font-display text-4xl font-extrabold text-white md:text-6xl lg:text-7xl leading-[1.1] mb-6 uppercase">
-              Where Flavor<br />Meets <span className="italic">Fire</span>
+              We Plan and Manage<br />Your <span className="italic">Event</span> from Start to Finish
             </h1>
-            <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-lg">
-              Maverick Grills hosts premium BBQ events, grill festivals, and unforgettable food experiences. Join thousands of food lovers at our next event.
+            <p className="text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+              Catering, decoration, venue, security, MC, accommodation — everything you need for an unforgettable event, handled by one trusted team.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button variant="gold" size="xl" asChild>
-                <Link to="/events">
-                  Explore Events <ArrowRight className="h-5 w-5" />
+                <Link to="/services">
+                  Plan Your Event <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
               <Button size="xl" className="bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm" asChild>
-                <Link to="/about">Learn More</Link>
+                <Link to="/events">View Events</Link>
               </Button>
             </div>
           </motion.div>
@@ -89,8 +92,50 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Featured Events */}
+      {/* Services Overview */}
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+        <div className="text-center mb-12">
+          <span className="text-primary text-sm font-semibold uppercase tracking-wider">Our Services</span>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Everything Your Event Needs</h2>
+          <p className="text-muted-foreground mt-3 max-w-xl mx-auto">From the first idea to the final guest leaving — we handle every detail.</p>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: UtensilsCrossed, title: "Catering", desc: "Premium menus & top chefs" },
+            { icon: Sparkles, title: "Decoration", desc: "Themes, florals & lighting" },
+            { icon: Armchair, title: "Rentals", desc: "Chairs, tents, sound, more" },
+            { icon: Mic2, title: "MC / Host", desc: "Engaging professional hosts" },
+            { icon: Shield, title: "Security", desc: "Trained, vetted teams" },
+            { icon: MapPin, title: "Venue Sourcing", desc: "Perfect spaces, secured" },
+            { icon: BedDouble, title: "Accommodation", desc: "Hotels & guest apartments" },
+            { icon: Calendar, title: "Event Hosting", desc: "Full-event MC & coordination" },
+          ].map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.04 }}
+              className="rounded-2xl border border-border/60 bg-card p-5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all"
+            >
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl gradient-primary">
+                <s.icon className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="font-display text-base font-bold text-foreground">{s.title}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+        <div className="text-center mt-10">
+          <Button variant="hero" size="lg" asChild>
+            <Link to="/services">Plan Your Event <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Featured Events */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24 border-t border-border">
+
         <div className="text-center mb-12">
           <span className="text-primary text-sm font-semibold uppercase tracking-wider">Don't Miss Out</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Featured Events</h2>
