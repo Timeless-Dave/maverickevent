@@ -8,7 +8,6 @@ import logo from "@/assets/maverick-logo.jpg";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Plan Event" },
-  { to: "/events", label: "Events" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
   { to: "/admin", label: "Admin" },
