@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, Flame, Star, Users, Calendar } from "lucide-react";
+import {
+  ArrowRight, Flame, Star, Users, Calendar,
+  UtensilsCrossed, Sparkles, Armchair, Mic2, Shield, MapPin, BedDouble,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventCard } from "@/components/EventCard";
 import { CountdownTimer } from "@/components/CountdownTimer";
@@ -31,22 +34,22 @@ function HomePage() {
             className="max-w-2xl"
           >
             <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm mb-6">
-              <Flame className="h-4 w-4" /> Fire Up Your Taste Buds.
+              <Sparkles className="h-4 w-4" /> One-Stop Event Planning
             </span>
             <h1 className="font-display text-4xl font-extrabold text-white md:text-6xl lg:text-7xl leading-[1.1] mb-6 uppercase">
-              Where Flavor<br />Meets <span className="italic">Fire</span>
+              We Plan and Manage<br />Your <span className="italic">Event</span> from Start to Finish
             </h1>
-            <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-lg">
-              Maverick Grills hosts premium BBQ events, grill festivals, and unforgettable food experiences. Join thousands of food lovers at our next event.
+            <p className="text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+              Catering, decoration, venue, security, MC, accommodation — everything you need for an unforgettable event, handled by one trusted team.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button variant="gold" size="xl" asChild>
-                <Link to="/events">
-                  Explore Events <ArrowRight className="h-5 w-5" />
+                <Link to="/services">
+                  Plan Your Event <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
               <Button size="xl" className="bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm" asChild>
-                <Link to="/about">Learn More</Link>
+                <Link to="/events">View Events</Link>
               </Button>
             </div>
           </motion.div>
