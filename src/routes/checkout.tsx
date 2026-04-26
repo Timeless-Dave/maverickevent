@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { ArrowLeft, Check, Ticket } from "lucide-react";
+import { ArrowLeft, Check, Ticket, MessageCircle, Loader2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 import { getEventByIdFromStore } from "@/lib/events-store";
+
+const WHATSAPP_PHONE = "2348064544333";
 
 export const Route = createFileRoute("/checkout")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -14,8 +17,8 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Checkout — Maverick Event" },
-      { name: "description", content: "Purchase your tickets for Maverick Event events." },
+      { title: "Book Tickets — Maverick Event" },
+      { name: "description", content: "Request your tickets for Maverick Event events via WhatsApp." },
     ],
   }),
   component: CheckoutPage,
@@ -26,12 +29,39 @@ function CheckoutPage() {
   const event = eventId ? getEventByIdFromStore(eventId) : undefined;
   const [step, setStep] = useState<'form' | 'confirmation'>('form');
   const [ticketId, setTicketId] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", tier: "regular", quantity: 1 });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const id = `MG-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    if (!event) return;
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+    setSubmitting(true);
+    const id = `MV-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
     setTicketId(id);
+
+    const tierPrice = form.tier === "free" ? 0 : form.tier === "vip" ? event.prices.vip : event.prices.regular;
+    const total = tierPrice * form.quantity;
+    const lines = [
+      "🎉 New Ticket Request",
+      "",
+      `👤 Name: ${form.name}`,
+      `📞 Phone: ${form.phone}`,
+      `📧 Email: ${form.email}`,
+      `🎟 Event: ${event.title}`,
+      `🎫 Tier: ${form.tier.charAt(0).toUpperCase() + form.tier.slice(1)}`,
+      `🔢 Tickets: ${form.quantity}`,
+      `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
+      `🆔 Ref: ${id}`,
+    ];
+    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+    toast.success("Redirecting you to WhatsApp to complete your booking...");
+    await new Promise((r) => setTimeout(r, 700));
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSubmitting(false);
     setStep('confirmation');
   };
 
@@ -56,8 +86,8 @@ function CheckoutPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full gradient-primary">
             <Check className="h-8 w-8 text-white" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-foreground">Booking Confirmed!</h1>
-          <p className="mt-2 text-muted-foreground">Your tickets have been reserved.</p>
+          <h1 className="font-display text-2xl font-bold text-foreground">Request Sent on WhatsApp!</h1>
+          <p className="mt-2 text-muted-foreground">We've opened WhatsApp with your booking details. We'll confirm shortly.</p>
 
           <div className="mt-8 rounded-xl bg-secondary/50 p-6 text-left space-y-3">
             <div className="flex flex-col items-center gap-3">
@@ -82,7 +112,7 @@ function CheckoutPage() {
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-muted-foreground">A confirmation email will be sent to {form.email}</p>
+          <p className="mt-4 text-xs text-muted-foreground">If WhatsApp didn't open, please check your browser pop-up settings.</p>
 
           <div className="mt-6 flex gap-3">
             <Button variant="outline" className="flex-1" asChild>
@@ -114,9 +144,9 @@ function CheckoutPage() {
         </div>
 
         <h1 className="font-display text-3xl font-bold text-foreground mb-2 flex items-center gap-2">
-          <Ticket className="h-7 w-7 text-primary" /> Checkout
+          <Ticket className="h-7 w-7 text-primary" /> Book Tickets
         </h1>
-        <p className="text-muted-foreground mb-8">Fill in your details to complete your purchase.</p>
+        <p className="text-muted-foreground mb-8">Fill in your details and we'll confirm your booking on WhatsApp.</p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
@@ -161,8 +191,12 @@ function CheckoutPage() {
             </div>
           </div>
 
-          <Button variant="hero" size="xl" type="submit" className="w-full">
-            Complete Purchase — ₦{(price * form.quantity).toLocaleString()}
+          <Button variant="hero" size="xl" type="submit" className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2" disabled={submitting}>
+            {submitting ? (
+              <><Loader2 className="h-4 w-4 animate-spin" /> Redirecting you to WhatsApp...</>
+            ) : (
+              <><MessageCircle className="h-5 w-5" /> Send Booking via WhatsApp</>
+            )}
           </Button>
         </form>
       </motion.div>

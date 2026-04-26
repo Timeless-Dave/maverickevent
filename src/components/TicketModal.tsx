@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Ticket, CheckCircle, Mail, Minus, Plus, Copy, Check, Building2, Wallet, MessageCircle } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, CheckCircle, Mail, Minus, Plus, MessageCircle, Loader2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import type { EventData } from "@/lib/events-data";
@@ -16,13 +16,8 @@ interface TicketModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-type Step = "form" | "payment" | "confirmation";
+type Step = "form" | "confirmation";
 
-const BANK_DETAILS = {
-  bankName: "Access Bank",
-  accountName: "Maverick Event Ltd",
-  accountNumber: "0123456789",
-};
 const WHATSAPP_PHONE = "2348064544333";
 
 function generateTicketId() {
@@ -43,7 +38,6 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
   );
   const [ticketId, setTicketId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const tierPrice = selectedTier === "free" ? 0 : selectedTier === "vip" ? event.prices.vip : event.prices.regular;
   const total = tierPrice * quantity;
@@ -56,7 +50,6 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     setQuantity(1);
     setSelectedTier(event.prices.free !== undefined ? "free" : "regular");
     setTicketId("");
-    setCopied(false);
   }
 
   function handleOpenChange(val: boolean) {
@@ -71,46 +64,27 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
       return;
     }
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 600));
     const id = generateTicketId();
     setTicketId(id);
-    setIsSubmitting(false);
-    if (total === 0) {
-      setStep("confirmation");
-      toast.success("Registration confirmed!");
-    } else {
-      setStep("payment");
-      toast.success("Booking saved — complete payment to confirm");
-    }
-  }
 
-  async function copyAccount() {
-    try {
-      await navigator.clipboard.writeText(BANK_DETAILS.accountNumber);
-      setCopied(true);
-      toast.success("Account number copied!");
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      toast.error("Couldn't copy. Please copy manually.");
-    }
-  }
-
-  function openWhatsApp() {
     const lines = [
-      "Hello, I have made payment for a ticket.",
+      "🎉 New Ticket Request",
       "",
       `👤 Name: ${name}`,
       `📞 Phone: ${phone}`,
+      `📧 Email: ${email}`,
       `🎟 Event: ${event.title}`,
       `🎫 Tier: ${selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)}`,
       `🔢 Tickets: ${quantity}`,
-      `💰 Total: ₦${total.toLocaleString()}`,
-      `🆔 Ref: ${ticketId}`,
-      "",
-      "Please confirm my payment.",
+      `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
+      `🆔 Ref: ${id}`,
     ];
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    toast.success("Redirecting you to WhatsApp to complete your booking...");
+    await new Promise((r) => setTimeout(r, 700));
     window.open(url, "_blank", "noopener,noreferrer");
+    setIsSubmitting(false);
     setStep("confirmation");
   }
 
@@ -206,96 +180,18 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
                 </span>
               </div>
 
-              <Button type="submit" variant="hero" size="lg" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "Processing..." : total === 0 ? "Register Now" : "Continue to Payment"}
+              <Button type="submit" variant="hero" size="lg" className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Redirecting you to WhatsApp...</>
+                ) : (
+                  <><MessageCircle className="h-5 w-5" /> Send Request via WhatsApp</>
+                )}
               </Button>
+              <p className="text-center text-xs text-muted-foreground">
+                Your booking details will be sent to us on WhatsApp to complete your booking.
+              </p>
             </form>
           </>
-        )}
-
-        {step === "payment" && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="space-y-5"
-          >
-            <DialogHeader>
-              <DialogTitle className="font-display text-xl flex items-center gap-2">
-                <Wallet className="h-5 w-5 text-primary" /> Complete Your Payment
-              </DialogTitle>
-              <DialogDescription>Make payment using the details below</DialogDescription>
-            </DialogHeader>
-
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-border">
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Building2 className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Pay to</p>
-                  <p className="text-sm font-semibold text-foreground">Bank Transfer</p>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">Bank Name</span>
-                  <span className="text-sm font-semibold text-foreground">{BANK_DETAILS.bankName}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">Account Name</span>
-                  <span className="text-sm font-semibold text-foreground text-right">{BANK_DETAILS.accountName}</span>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs text-muted-foreground">Account Number</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-base font-bold tracking-wider text-foreground">{BANK_DETAILS.accountNumber}</span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={copyAccount}
-                      className="h-8 px-2.5 gap-1.5"
-                    >
-                      {copied ? (
-                        <><Check className="h-3.5 w-3.5 text-green-600" /> Copied!</>
-                      ) : (
-                        <><Copy className="h-3.5 w-3.5" /> Copy</>
-                      )}
-                    </Button>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-primary/10 p-3 mt-2">
-                  <span className="text-sm font-medium text-foreground">Amount</span>
-                  <span className="text-lg font-bold text-primary">₦{total.toLocaleString()}</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-center text-sm text-muted-foreground px-2">
-              After making payment, click the button below to confirm via WhatsApp.
-            </p>
-
-            <Button
-              type="button"
-              size="lg"
-              onClick={openWhatsApp}
-              className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2"
-            >
-              <MessageCircle className="h-5 w-5" />
-              I Have Made Payment
-            </Button>
-
-            <Button
-              type="button"
-              variant="ghost"
-              className="w-full"
-              onClick={() => setStep("form")}
-            >
-              ← Back to details
-            </Button>
-          </motion.div>
         )}
 
         {step === "confirmation" && (
@@ -310,12 +206,10 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
 
             <div>
               <h2 className="font-display text-xl font-bold text-foreground">
-                {total === 0 ? "Booking Confirmed!" : "Payment Notification Sent!"}
+                Request Sent on WhatsApp!
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {total === 0
-                  ? "You have successfully registered for this event"
-                  : "We'll verify your transfer and confirm your ticket on WhatsApp shortly."}
+                We've opened WhatsApp with your booking details. We'll confirm your ticket shortly. If WhatsApp didn't open, please check your browser pop-up settings.
               </p>
             </div>
 
