@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Ticket, CheckCircle, Mail, Minus, Plus, Copy, Check, Building2, Wallet, MessageCircle } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, CheckCircle, Mail, Minus, Plus, MessageCircle, Loader2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import type { EventData } from "@/lib/events-data";
@@ -16,13 +16,8 @@ interface TicketModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-type Step = "form" | "payment" | "confirmation";
+type Step = "form" | "confirmation";
 
-const BANK_DETAILS = {
-  bankName: "Access Bank",
-  accountName: "Maverick Event Ltd",
-  accountNumber: "0123456789",
-};
 const WHATSAPP_PHONE = "2348064544333";
 
 function generateTicketId() {
@@ -43,7 +38,6 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
   );
   const [ticketId, setTicketId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const tierPrice = selectedTier === "free" ? 0 : selectedTier === "vip" ? event.prices.vip : event.prices.regular;
   const total = tierPrice * quantity;
@@ -56,7 +50,6 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     setQuantity(1);
     setSelectedTier(event.prices.free !== undefined ? "free" : "regular");
     setTicketId("");
-    setCopied(false);
   }
 
   function handleOpenChange(val: boolean) {
@@ -71,46 +64,27 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
       return;
     }
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 600));
     const id = generateTicketId();
     setTicketId(id);
-    setIsSubmitting(false);
-    if (total === 0) {
-      setStep("confirmation");
-      toast.success("Registration confirmed!");
-    } else {
-      setStep("payment");
-      toast.success("Booking saved — complete payment to confirm");
-    }
-  }
 
-  async function copyAccount() {
-    try {
-      await navigator.clipboard.writeText(BANK_DETAILS.accountNumber);
-      setCopied(true);
-      toast.success("Account number copied!");
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      toast.error("Couldn't copy. Please copy manually.");
-    }
-  }
-
-  function openWhatsApp() {
     const lines = [
-      "Hello, I have made payment for a ticket.",
+      "🎉 New Ticket Request",
       "",
       `👤 Name: ${name}`,
       `📞 Phone: ${phone}`,
+      `📧 Email: ${email}`,
       `🎟 Event: ${event.title}`,
       `🎫 Tier: ${selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)}`,
       `🔢 Tickets: ${quantity}`,
-      `💰 Total: ₦${total.toLocaleString()}`,
-      `🆔 Ref: ${ticketId}`,
-      "",
-      "Please confirm my payment.",
+      `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
+      `🆔 Ref: ${id}`,
     ];
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    toast.success("Redirecting you to WhatsApp to complete your booking...");
+    await new Promise((r) => setTimeout(r, 700));
     window.open(url, "_blank", "noopener,noreferrer");
+    setIsSubmitting(false);
     setStep("confirmation");
   }
 
