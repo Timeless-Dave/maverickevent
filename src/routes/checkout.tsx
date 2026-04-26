@@ -191,8 +191,12 @@ function CheckoutPage() {
             </div>
           </div>
 
-          <Button variant="hero" size="xl" type="submit" className="w-full">
-            Complete Purchase — ₦{(price * form.quantity).toLocaleString()}
+          <Button variant="hero" size="xl" type="submit" className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2" disabled={submitting}>
+            {submitting ? (
+              <><Loader2 className="h-4 w-4 animate-spin" /> Redirecting you to WhatsApp...</>
+            ) : (
+              <><MessageCircle className="h-5 w-5" /> Send Booking via WhatsApp</>
+            )}
           </Button>
         </form>
       </motion.div>
