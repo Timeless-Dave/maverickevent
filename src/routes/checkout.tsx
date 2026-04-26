@@ -86,8 +86,8 @@ function CheckoutPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full gradient-primary">
             <Check className="h-8 w-8 text-white" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-foreground">Booking Confirmed!</h1>
-          <p className="mt-2 text-muted-foreground">Your tickets have been reserved.</p>
+          <h1 className="font-display text-2xl font-bold text-foreground">Request Sent on WhatsApp!</h1>
+          <p className="mt-2 text-muted-foreground">We've opened WhatsApp with your booking details. We'll confirm shortly.</p>
 
           <div className="mt-8 rounded-xl bg-secondary/50 p-6 text-left space-y-3">
             <div className="flex flex-col items-center gap-3">
