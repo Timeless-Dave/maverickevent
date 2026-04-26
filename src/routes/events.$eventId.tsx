@@ -37,6 +37,18 @@ export const Route = createFileRoute("/events/$eventId")({
 function EventDetailPage() {
   const event = Route.useLoaderData();
   const [ticketOpen, setTicketOpen] = useState(false);
+
+  // Dynamic pricing tiers — Early Bird (-20%), Regular, Late (+25%)
+  const earlyBird = Math.round(event.prices.regular * 0.8);
+  const regular = event.prices.regular;
+  const late = Math.round(event.prices.regular * 1.25);
+
+  const eventTime = new Date(event.date).getTime();
+  const now = Date.now();
+  const daysUntil = Math.ceil((eventTime - now) / (1000 * 60 * 60 * 24));
+  const currentTier: "early" | "regular" | "late" =
+    daysUntil > 30 ? "early" : daysUntil > 7 ? "regular" : "late";
+  const nextChange = daysUntil > 30 ? daysUntil - 30 : daysUntil > 7 ? daysUntil - 7 : 0;
   return (
     <div>
       <div className="relative h-[50vh] min-h-[400px]">
@@ -83,6 +95,53 @@ function EventDetailPage() {
 
             <h2 className="font-display text-xl font-bold text-foreground mb-4">About This Event</h2>
             <p className="text-muted-foreground leading-relaxed">{event.description}</p>
+
+            {/* What to Expect */}
+            <div className="mt-10">
+              <h2 className="font-display text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary" /> What to Expect
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-lg border border-border bg-card p-4 text-center">
+                  <Music2 className="h-6 w-6 text-primary mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-foreground">Entertainment</p>
+                  <p className="text-xs text-muted-foreground mt-1">Live music & DJs</p>
+                </div>
+                <div className="rounded-lg border border-border bg-card p-4 text-center">
+                  <UtensilsCrossed className="h-6 w-6 text-primary mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-foreground">Food &amp; Drinks</p>
+                  <p className="text-xs text-muted-foreground mt-1">Premium catering on site</p>
+                </div>
+                <div className="rounded-lg border border-border bg-card p-4 text-center">
+                  <Users className="h-6 w-6 text-primary mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-foreground">Activities</p>
+                  <p className="text-xs text-muted-foreground mt-1">Networking &amp; experiences</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Important Info */}
+            <div className="mt-10">
+              <h2 className="font-display text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-primary" /> Important Info
+              </h2>
+              <ul className="space-y-3 text-sm">
+                <li className="flex items-start gap-3 p-3 rounded-lg bg-secondary/50">
+                  <Shirt className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-foreground">Dress Code</p>
+                    <p className="text-muted-foreground">Smart casual. VIP guests encouraged to dress to impress.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3 p-3 rounded-lg bg-secondary/50">
+                  <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-foreground">Entry Rules</p>
+                    <p className="text-muted-foreground">Valid ID required. Doors close 30 minutes after start time. No outside food or drinks.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
