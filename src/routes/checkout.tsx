@@ -112,7 +112,7 @@ function CheckoutPage() {
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-muted-foreground">A confirmation email will be sent to {form.email}</p>
+          <p className="mt-4 text-xs text-muted-foreground">If WhatsApp didn't open, please check your browser pop-up settings.</p>
 
           <div className="mt-6 flex gap-3">
             <Button variant="outline" className="flex-1" asChild>
