@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Clock, ArrowLeft, Ticket, Users } from "lucide-react";
+import { Calendar, MapPin, Clock, ArrowLeft, Ticket, Users, Sparkles, Music2, UtensilsCrossed, Shirt, ShieldCheck, Plane, Hotel, Car, Lightbulb, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CountdownTimer } from "@/components/CountdownTimer";
