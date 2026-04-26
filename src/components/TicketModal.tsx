@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Ticket, CheckCircle, Mail, Minus, Plus, MessageCircle, Loader2 } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
+import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, MessageCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import type { EventData } from "@/lib/events-data";
 
@@ -20,13 +19,6 @@ type Step = "form" | "confirmation";
 
 const WHATSAPP_PHONE = "2348064544333";
 
-function generateTicketId() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let id = "MV-";
-  for (let i = 0; i < 8; i++) id += chars[Math.floor(Math.random() * chars.length)];
-  return id;
-}
-
 export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
   const [step, setStep] = useState<Step>("form");
   const [name, setName] = useState("");
@@ -36,7 +28,6 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
   const [selectedTier, setSelectedTier] = useState<"free" | "regular" | "vip">(
     event.prices.free !== undefined ? "free" : "regular"
   );
-  const [ticketId, setTicketId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const tierPrice = selectedTier === "free" ? 0 : selectedTier === "vip" ? event.prices.vip : event.prices.regular;
@@ -49,7 +40,6 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     setPhone("");
     setQuantity(1);
     setSelectedTier(event.prices.free !== undefined ? "free" : "regular");
-    setTicketId("");
   }
 
   function handleOpenChange(val: boolean) {
@@ -64,20 +54,17 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
       return;
     }
     setIsSubmitting(true);
-    const id = generateTicketId();
-    setTicketId(id);
 
     const lines = [
-      "🎉 New Ticket Request",
+      "🎉 New Event Request",
       "",
       `👤 Name: ${name}`,
       `📞 Phone: ${phone}`,
       `📧 Email: ${email}`,
       `🎟 Event: ${event.title}`,
       `🎫 Tier: ${selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)}`,
-      `🔢 Tickets: ${quantity}`,
+      `🔢 Quantity: ${quantity}`,
       `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
-      `🆔 Ref: ${id}`,
     ];
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
 
@@ -103,9 +90,9 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
           <>
             <DialogHeader>
               <DialogTitle className="font-display text-xl flex items-center gap-2">
-                <Ticket className="h-5 w-5 text-primary" /> Get Tickets
+                <Ticket className="h-5 w-5 text-primary" /> Request a Spot
               </DialogTitle>
-              <DialogDescription>Book your spot for this event</DialogDescription>
+              <DialogDescription>Send your booking details on WhatsApp</DialogDescription>
             </DialogHeader>
 
             <div className="rounded-lg border border-border bg-secondary/30 p-4 space-y-2">
@@ -198,35 +185,22 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col items-center text-center py-4 space-y-5"
+            className="flex flex-col items-center text-center py-6 space-y-5"
           >
-            <div className="rounded-full bg-green-100 dark:bg-green-900/30 p-3">
-              <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+            <div className="rounded-full bg-green-100 dark:bg-green-900/30 p-4">
+              <CheckCircle className="h-12 w-12 text-green-600 dark:text-green-400" />
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold text-foreground">
-                Request Sent on WhatsApp!
+                Your request has been received successfully.
               </h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                We've opened WhatsApp with your booking details. We'll confirm your ticket shortly. If WhatsApp didn't open, please check your browser pop-up settings.
+              <p className="text-sm text-muted-foreground mt-2">
+                You will now be redirected to WhatsApp to complete your booking.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border bg-white p-4">
-              <QRCodeSVG
-                value={JSON.stringify({ ticketId, event: event.title, name, email, quantity, tier: selectedTier })}
-                size={180}
-                level="M"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <p className="text-xs text-muted-foreground">Ticket ID</p>
-              <p className="font-mono text-lg font-bold text-primary tracking-wider">{ticketId}</p>
-            </div>
-
-            <div className="rounded-lg bg-secondary/50 p-4 w-full text-left space-y-2">
+            <div className="rounded-lg bg-secondary/50 p-4 w-full text-left space-y-1.5">
               <p className="text-sm font-semibold text-foreground">{event.title}</p>
               <p className="text-xs text-muted-foreground">{name} · {quantity} × {selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)}</p>
               <p className="text-xs text-muted-foreground">{new Date(event.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · {event.time}</p>
@@ -235,10 +209,7 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-muted-foreground bg-primary/5 rounded-lg px-4 py-2.5 w-full">
-              <Mail className="h-4 w-4 text-primary shrink-0" />
-              <span>A confirmation will be sent to <strong className="text-foreground">{email}</strong></span>
-            </div>
+            <p className="text-xs text-muted-foreground">If WhatsApp didn't open, please check your browser pop-up settings.</p>
 
             <Button variant="outline" className="w-full" onClick={() => handleOpenChange(false)}>
               Close

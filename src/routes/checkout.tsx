@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowLeft, Check, Ticket, MessageCircle, Loader2 } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,7 +27,6 @@ function CheckoutPage() {
   const { eventId } = Route.useSearch();
   const event = eventId ? getEventByIdFromStore(eventId) : undefined;
   const [step, setStep] = useState<'form' | 'confirmation'>('form');
-  const [ticketId, setTicketId] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", tier: "regular", quantity: 1 });
 
@@ -40,22 +38,19 @@ function CheckoutPage() {
       return;
     }
     setSubmitting(true);
-    const id = `MV-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-    setTicketId(id);
 
     const tierPrice = form.tier === "free" ? 0 : form.tier === "vip" ? event.prices.vip : event.prices.regular;
     const total = tierPrice * form.quantity;
     const lines = [
-      "🎉 New Ticket Request",
+      "🎉 New Event Request",
       "",
       `👤 Name: ${form.name}`,
       `📞 Phone: ${form.phone}`,
       `📧 Email: ${form.email}`,
       `🎟 Event: ${event.title}`,
       `🎫 Tier: ${form.tier.charAt(0).toUpperCase() + form.tier.slice(1)}`,
-      `🔢 Tickets: ${form.quantity}`,
+      `🔢 Quantity: ${form.quantity}`,
       `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
-      `🆔 Ref: ${id}`,
     ];
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
     toast.success("Redirecting you to WhatsApp to complete your booking...");
@@ -86,24 +81,11 @@ function CheckoutPage() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full gradient-primary">
             <Check className="h-8 w-8 text-white" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-foreground">Request Sent on WhatsApp!</h1>
-          <p className="mt-2 text-muted-foreground">We've opened WhatsApp with your booking details. We'll confirm shortly.</p>
+          <h1 className="font-display text-2xl font-bold text-foreground">Your request has been received successfully.</h1>
+          <p className="mt-2 text-muted-foreground">You will now be redirected to WhatsApp to complete your booking.</p>
 
           <div className="mt-8 rounded-xl bg-secondary/50 p-6 text-left space-y-3">
-            <div className="flex flex-col items-center gap-3">
-              <QRCodeSVG
-                value={`MAVERICK-GRILLS|${ticketId}|${event.id}|${form.name}`}
-                size={140}
-                bgColor="transparent"
-                fgColor="currentColor"
-                className="text-foreground"
-              />
-              <div className="text-center">
-                <p className="text-xs text-muted-foreground">Ticket ID</p>
-                <p className="font-mono text-lg font-bold text-primary">{ticketId}</p>
-              </div>
-            </div>
-            <div className="border-t border-border pt-3 space-y-2 text-sm">
+            <div className="space-y-2 text-sm">
               <p><span className="text-muted-foreground">Event:</span> <span className="font-medium text-foreground">{event.title}</span></p>
               <p><span className="text-muted-foreground">Name:</span> <span className="font-medium text-foreground">{form.name}</span></p>
               <p><span className="text-muted-foreground">Tier:</span> <span className="font-medium text-foreground capitalize">{form.tier}</span></p>
