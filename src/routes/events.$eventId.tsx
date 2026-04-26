@@ -149,24 +149,32 @@ function EventDetailPage() {
               <h3 className="font-display text-lg font-bold text-foreground mb-1 flex items-center gap-2">
                 <Ticket className="h-5 w-5 text-primary" /> Tickets
               </h3>
-              <p className="text-xs text-muted-foreground mb-5">Select your ticket tier</p>
+              <p className="text-xs text-muted-foreground mb-3">Prices increase as event date approaches</p>
 
-              <div className="space-y-3 mb-6">
-                {event.prices.free !== undefined && (
-                  <div className="flex items-center justify-between rounded-lg border border-border p-3 hover:border-primary/50 transition-colors">
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">Free</p>
-                      <p className="text-xs text-muted-foreground">Basic access</p>
-                    </div>
-                    <span className="font-bold text-primary">Free</span>
+              <div className="space-y-3 mb-5">
+                <div className={`flex items-center justify-between rounded-lg border p-3 transition-colors ${currentTier === "early" ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border opacity-60"}`}>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                      Early Bird
+                      <span className="text-[10px] uppercase tracking-wider bg-gold text-gold-foreground rounded px-1.5 py-0.5">Best Deal</span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">Limited time</p>
                   </div>
-                )}
-                <div className="flex items-center justify-between rounded-lg border border-border p-3 hover:border-primary/50 transition-colors">
+                  <span className="font-bold text-primary">₦{earlyBird.toLocaleString()}</span>
+                </div>
+                <div className={`flex items-center justify-between rounded-lg border p-3 transition-colors ${currentTier === "regular" ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border opacity-60"}`}>
                   <div>
                     <p className="text-sm font-semibold text-foreground">Regular</p>
-                    <p className="text-xs text-muted-foreground">Standard access</p>
+                    <p className="text-xs text-muted-foreground">Standard pricing</p>
                   </div>
-                  <span className="font-bold text-primary">₦{event.prices.regular.toLocaleString()}</span>
+                  <span className="font-bold text-primary">₦{regular.toLocaleString()}</span>
+                </div>
+                <div className={`flex items-center justify-between rounded-lg border p-3 transition-colors ${currentTier === "late" ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border opacity-60"}`}>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Late</p>
+                    <p className="text-xs text-muted-foreground">Last-minute access</p>
+                  </div>
+                  <span className="font-bold text-primary">₦{late.toLocaleString()}</span>
                 </div>
                 <div className="flex items-center justify-between rounded-lg border-2 border-gold/50 bg-gold/5 p-3">
                   <div>
@@ -176,6 +184,13 @@ function EventDetailPage() {
                   <span className="font-bold text-gold">₦{event.prices.vip.toLocaleString()}</span>
                 </div>
               </div>
+
+              {nextChange > 0 && currentTier !== "late" && event.status !== "past" && (
+                <div className="flex items-center gap-2 rounded-lg bg-primary/5 border border-primary/20 p-2.5 mb-4 text-xs text-foreground">
+                  <TrendingUp className="h-4 w-4 text-primary shrink-0" />
+                  <span>Price increases in <strong>{nextChange} {nextChange === 1 ? "day" : "days"}</strong></span>
+                </div>
+              )}
 
               {event.status !== "past" ? (
                 <Button variant="hero" size="lg" className="w-full" onClick={() => setTicketOpen(true)}>
@@ -190,6 +205,54 @@ function EventDetailPage() {
           </motion.div>
         </div>
       </div>
+
+      {/* Plan Your Trip */}
+      <section className="bg-secondary/40 border-t border-border">
+        <div className="mx-auto max-w-5xl px-4 py-12 md:px-8 md:py-16">
+          <div className="text-center mb-10">
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Logistics</span>
+            <h2 className="font-display text-2xl md:text-3xl font-bold mt-2 text-foreground">Plan Your Trip</h2>
+            <p className="text-muted-foreground mt-3 max-w-lg mx-auto">Travel and accommodation tips so you arrive ready to enjoy the event.</p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Car className="h-5 w-5 text-primary" />
+                <h3 className="font-display text-lg font-bold text-foreground">For Lagos Attendees</h3>
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2"><MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" /> Ride-hail (Bolt, Uber, inDrive) directly to {event.location}</li>
+                <li className="flex items-start gap-2"><Car className="h-4 w-4 text-primary shrink-0 mt-0.5" /> On-site parking available — arrive 30 min early</li>
+                <li className="flex items-start gap-2"><MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" /> Directions and pin shared on WhatsApp after booking</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Plane className="h-5 w-5 text-primary" />
+                <h3 className="font-display text-lg font-bold text-foreground">Coming from Outside Lagos</h3>
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2"><Plane className="h-4 w-4 text-primary shrink-0 mt-0.5" /> Fly into Murtala Muhammed (LOS) — check Air Peace, Ibom Air, Green Africa</li>
+                <li className="flex items-start gap-2"><Hotel className="h-4 w-4 text-primary shrink-0 mt-0.5" /> Hotels nearby: Eko Hotel, Radisson Blu, Lagos Continental</li>
+                <li className="flex items-start gap-2"><MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" /> Ask us — we can secure discounted partner rates</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center gap-2 rounded-lg bg-primary/5 border border-primary/20 p-3 text-sm text-foreground">
+              <Lightbulb className="h-4 w-4 text-primary shrink-0" />
+              <span>Book early to avoid high costs</span>
+            </div>
+            <div className="flex items-center gap-2 rounded-lg bg-primary/5 border border-primary/20 p-3 text-sm text-foreground">
+              <Lightbulb className="h-4 w-4 text-primary shrink-0" />
+              <span>Arrive a day before the event</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <TicketModal event={event} open={ticketOpen} onOpenChange={setTicketOpen} />
     </div>
