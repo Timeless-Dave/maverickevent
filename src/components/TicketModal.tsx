@@ -180,96 +180,18 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
                 </span>
               </div>
 
-              <Button type="submit" variant="hero" size="lg" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "Processing..." : total === 0 ? "Register Now" : "Continue to Payment"}
+              <Button type="submit" variant="hero" size="lg" className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Redirecting you to WhatsApp...</>
+                ) : (
+                  <><MessageCircle className="h-5 w-5" /> Send Request via WhatsApp</>
+                )}
               </Button>
+              <p className="text-center text-xs text-muted-foreground">
+                Your booking details will be sent to us on WhatsApp to complete your booking.
+              </p>
             </form>
           </>
-        )}
-
-        {step === "payment" && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="space-y-5"
-          >
-            <DialogHeader>
-              <DialogTitle className="font-display text-xl flex items-center gap-2">
-                <Wallet className="h-5 w-5 text-primary" /> Complete Your Payment
-              </DialogTitle>
-              <DialogDescription>Make payment using the details below</DialogDescription>
-            </DialogHeader>
-
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-border">
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Building2 className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Pay to</p>
-                  <p className="text-sm font-semibold text-foreground">Bank Transfer</p>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">Bank Name</span>
-                  <span className="text-sm font-semibold text-foreground">{BANK_DETAILS.bankName}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">Account Name</span>
-                  <span className="text-sm font-semibold text-foreground text-right">{BANK_DETAILS.accountName}</span>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs text-muted-foreground">Account Number</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-base font-bold tracking-wider text-foreground">{BANK_DETAILS.accountNumber}</span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={copyAccount}
-                      className="h-8 px-2.5 gap-1.5"
-                    >
-                      {copied ? (
-                        <><Check className="h-3.5 w-3.5 text-green-600" /> Copied!</>
-                      ) : (
-                        <><Copy className="h-3.5 w-3.5" /> Copy</>
-                      )}
-                    </Button>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-primary/10 p-3 mt-2">
-                  <span className="text-sm font-medium text-foreground">Amount</span>
-                  <span className="text-lg font-bold text-primary">₦{total.toLocaleString()}</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-center text-sm text-muted-foreground px-2">
-              After making payment, click the button below to confirm via WhatsApp.
-            </p>
-
-            <Button
-              type="button"
-              size="lg"
-              onClick={openWhatsApp}
-              className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2"
-            >
-              <MessageCircle className="h-5 w-5" />
-              I Have Made Payment
-            </Button>
-
-            <Button
-              type="button"
-              variant="ghost"
-              className="w-full"
-              onClick={() => setStep("form")}
-            >
-              ← Back to details
-            </Button>
-          </motion.div>
         )}
 
         {step === "confirmation" && (
