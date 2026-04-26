@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { ArrowLeft, Check, Ticket } from "lucide-react";
+import { ArrowLeft, Check, Ticket, MessageCircle, Loader2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 import { getEventByIdFromStore } from "@/lib/events-store";
+
+const WHATSAPP_PHONE = "2348064544333";
 
 export const Route = createFileRoute("/checkout")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -14,8 +17,8 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Checkout — Maverick Event" },
-      { name: "description", content: "Purchase your tickets for Maverick Event events." },
+      { title: "Book Tickets — Maverick Event" },
+      { name: "description", content: "Request your tickets for Maverick Event events via WhatsApp." },
     ],
   }),
   component: CheckoutPage,
@@ -26,12 +29,39 @@ function CheckoutPage() {
   const event = eventId ? getEventByIdFromStore(eventId) : undefined;
   const [step, setStep] = useState<'form' | 'confirmation'>('form');
   const [ticketId, setTicketId] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", tier: "regular", quantity: 1 });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const id = `MG-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    if (!event) return;
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+    setSubmitting(true);
+    const id = `MV-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
     setTicketId(id);
+
+    const tierPrice = form.tier === "free" ? 0 : form.tier === "vip" ? event.prices.vip : event.prices.regular;
+    const total = tierPrice * form.quantity;
+    const lines = [
+      "🎉 New Ticket Request",
+      "",
+      `👤 Name: ${form.name}`,
+      `📞 Phone: ${form.phone}`,
+      `📧 Email: ${form.email}`,
+      `🎟 Event: ${event.title}`,
+      `🎫 Tier: ${form.tier.charAt(0).toUpperCase() + form.tier.slice(1)}`,
+      `🔢 Tickets: ${form.quantity}`,
+      `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
+      `🆔 Ref: ${id}`,
+    ];
+    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+    toast.success("Redirecting you to WhatsApp to complete your booking...");
+    await new Promise((r) => setTimeout(r, 700));
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSubmitting(false);
     setStep('confirmation');
   };
 
