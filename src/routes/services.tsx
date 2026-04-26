@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventBookingForm } from "@/components/EventBookingForm";
+import { HostBookingSection } from "@/components/HostBookingSection";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -174,6 +175,9 @@ function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* Host Booking */}
+      <HostBookingSection />
 
       {/* Booking Form */}
       <section id="book" className="mx-auto max-w-4xl px-4 py-16 md:px-8 md:py-24 scroll-mt-24">
