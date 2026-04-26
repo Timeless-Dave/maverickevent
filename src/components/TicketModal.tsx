@@ -206,12 +206,10 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
 
             <div>
               <h2 className="font-display text-xl font-bold text-foreground">
-                {total === 0 ? "Booking Confirmed!" : "Payment Notification Sent!"}
+                Request Sent on WhatsApp!
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {total === 0
-                  ? "You have successfully registered for this event"
-                  : "We'll verify your transfer and confirm your ticket on WhatsApp shortly."}
+                We've opened WhatsApp with your booking details. We'll confirm your ticket shortly. If WhatsApp didn't open, please check your browser pop-up settings.
               </p>
             </div>
 
