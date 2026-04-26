@@ -144,9 +144,9 @@ function CheckoutPage() {
         </div>
 
         <h1 className="font-display text-3xl font-bold text-foreground mb-2 flex items-center gap-2">
-          <Ticket className="h-7 w-7 text-primary" /> Checkout
+          <Ticket className="h-7 w-7 text-primary" /> Book Tickets
         </h1>
-        <p className="text-muted-foreground mb-8">Fill in your details to complete your purchase.</p>
+        <p className="text-muted-foreground mb-8">Fill in your details and we'll confirm your booking on WhatsApp.</p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
