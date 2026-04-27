@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
   UtensilsCrossed, Sparkles, Armchair, Mic2, Shield, MapPin, BedDouble,
-  Camera, Music2, Users, Building2, ArrowRight,
+  Camera, Music2, Users, Building2, ArrowRight, Calendar, Palette, Truck,
+  Briefcase, ClipboardCheck, CheckCircle2, Award, Heart, Network, Zap,
+  MessageSquare, Lightbulb, ListChecks, PlayCircle, BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventBookingForm } from "@/components/EventBookingForm";
@@ -21,13 +23,35 @@ export const Route = createFileRoute("/services")({
 });
 
 const services = [
+  { icon: Calendar, title: "Event Planning & Concept Development", desc: "End-to-end event strategy, theme creation and timeline planning tailored to your vision." },
+  { icon: Palette, title: "Event Design & Styling", desc: "Stunning themes, florals, lighting and stage design that bring your concept to life." },
+  { icon: MapPin, title: "Venue Sourcing & Management", desc: "We find, secure and manage the perfect venue for your size, style and budget." },
+  { icon: Briefcase, title: "Vendor Coordination", desc: "Trusted, vetted vendors managed seamlessly so every detail comes together." },
+  { icon: Music2, title: "Entertainment & Production", desc: "DJs, live bands, stage production and AV — engineered for unforgettable moments." },
+  { icon: Truck, title: "Logistics & Operations Management", desc: "Transport, setup, scheduling and on-site logistics handled with precision." },
+  { icon: Building2, title: "Corporate & Social Events", desc: "From boardroom launches to lavish weddings — bespoke planning for every occasion." },
+  { icon: ClipboardCheck, title: "On-the-Day Coordination", desc: "Our team runs the show so you can be fully present and enjoy your event." },
+  { icon: Camera, title: "Photography & Videography", desc: "Professional photography and videography to capture every special moment with clarity and creativity." },
   { icon: UtensilsCrossed, title: "Catering", desc: "Premium menus crafted by top chefs — from canapés to full-course dinners." },
-  { icon: Sparkles, title: "Decoration", desc: "Stunning themes, florals, lighting and stage design tailored to your event." },
-  { icon: Armchair, title: "Rentals", desc: "Chairs, tables, tents, linens, sound systems and everything in between." },
-  { icon: Mic2, title: "MC / Host", desc: "Professional hosts who keep your guests engaged from start to finish." },
   { icon: Shield, title: "Security", desc: "Trained, vetted security teams to keep your event safe and orderly." },
-  { icon: MapPin, title: "Venue Sourcing", desc: "We find and secure the perfect venue for your size, style and budget." },
   { icon: BedDouble, title: "Accommodation", desc: "Curated guest apartments and hotels for out-of-town attendees." },
+];
+
+const whyChoose = [
+  { icon: CheckCircle2, title: "End-to-End Service", desc: "Everything for your event under one roof — no juggling vendors." },
+  { icon: Award, title: "Creative Excellence", desc: "Original concepts and bold design that wow every guest." },
+  { icon: Users, title: "Professional Team", desc: "Experienced planners, designers and coordinators at your service." },
+  { icon: Network, title: "Reliable Network", desc: "A trusted ecosystem of vetted vendors and venue partners." },
+  { icon: Heart, title: "Client-Centered Approach", desc: "Your vision drives every decision we make." },
+  { icon: Zap, title: "Flawless Execution", desc: "Precision planning and on-the-day coordination that never misses." },
+];
+
+const approach = [
+  { icon: MessageSquare, title: "Consultation", desc: "We listen, understand your goals and define success." },
+  { icon: Lightbulb, title: "Concept Creation", desc: "We craft a creative direction unique to your event." },
+  { icon: ListChecks, title: "Planning & Coordination", desc: "Detailed planning, vendor coordination and timelines." },
+  { icon: PlayCircle, title: "Execution", desc: "Seamless on-the-day delivery managed by our team." },
+  { icon: BarChart3, title: "Evaluation", desc: "Post-event review to measure impact and capture learnings." },
 ];
 
 const vendors = [
@@ -88,6 +112,71 @@ function ServicesPage() {
               <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
             </motion.div>
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Button variant="hero" size="xl" asChild>
+            <a href="#book">Plan Your Event <ArrowRight className="h-5 w-5" /></a>
+          </Button>
+        </div>
+      </section>
+
+      {/* Why Choose Maverick Event */}
+      <section className="bg-secondary/40">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <div className="text-center mb-12">
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Why Us</span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Why Choose Maverick Event</h2>
+            <p className="text-muted-foreground mt-3 max-w-xl mx-auto">Six reasons clients trust us with their most important moments.</p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {whyChoose.map((w, i) => (
+              <motion.div
+                key={w.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="rounded-2xl border border-border/60 bg-card p-6 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl gradient-primary">
+                  <w.icon className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-foreground mb-2">{w.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Approach */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+        <div className="text-center mb-14">
+          <span className="text-primary text-sm font-semibold uppercase tracking-wider">Our Process</span>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Our Approach</h2>
+          <p className="text-muted-foreground mt-3 max-w-xl mx-auto">A proven five-step process from first conversation to final evaluation.</p>
+        </div>
+        <div className="relative">
+          <div className="hidden lg:block absolute top-7 left-0 right-0 h-px bg-border" />
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+            {approach.map((step, i) => (
+              <motion.div
+                key={step.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="relative text-center"
+              >
+                <div className="mx-auto mb-4 relative z-10 flex h-14 w-14 items-center justify-center rounded-full gradient-primary text-white font-display font-bold text-lg shadow-lg">
+                  {i + 1}
+                </div>
+                <step.icon className="h-5 w-5 text-primary mx-auto mb-2" />
+                <h3 className="font-display text-base font-bold text-foreground mb-2">{step.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -179,7 +268,25 @@ function ServicesPage() {
       {/* Host Booking */}
       <HostBookingSection />
 
-      {/* Booking Form */}
+      {/* Big CTA */}
+      <section className="relative gradient-primary overflow-hidden">
+        <div className="mx-auto max-w-4xl px-4 py-20 md:px-8 md:py-28 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-white leading-tight uppercase">
+              Let's Create Something Extraordinary
+            </h2>
+            <p className="text-white/85 mt-5 max-w-xl mx-auto text-lg leading-relaxed">
+              Partner with Maverick Event to bring your vision to life.
+            </p>
+            <div className="mt-8">
+              <Button variant="gold" size="xl" asChild>
+                <a href="#book">Plan Your Event <ArrowRight className="h-5 w-5" /></a>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section id="book" className="mx-auto max-w-4xl px-4 py-16 md:px-8 md:py-24 scroll-mt-24">
         <div className="text-center mb-10">
           <span className="text-primary text-sm font-semibold uppercase tracking-wider">Book Now</span>
