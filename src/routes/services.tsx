@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
   UtensilsCrossed, Sparkles, Armchair, Mic2, Shield, MapPin, BedDouble,
-  Camera, Music2, Users, Building2, ArrowRight,
+  Camera, Music2, Users, Building2, ArrowRight, Calendar, Palette, Truck,
+  Briefcase, ClipboardCheck, CheckCircle2, Award, Heart, Network, Zap,
+  MessageSquare, Lightbulb, ListChecks, PlayCircle, BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventBookingForm } from "@/components/EventBookingForm";
