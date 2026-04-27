@@ -23,13 +23,35 @@ export const Route = createFileRoute("/services")({
 });
 
 const services = [
+  { icon: Calendar, title: "Event Planning & Concept Development", desc: "End-to-end event strategy, theme creation and timeline planning tailored to your vision." },
+  { icon: Palette, title: "Event Design & Styling", desc: "Stunning themes, florals, lighting and stage design that bring your concept to life." },
+  { icon: MapPin, title: "Venue Sourcing & Management", desc: "We find, secure and manage the perfect venue for your size, style and budget." },
+  { icon: Briefcase, title: "Vendor Coordination", desc: "Trusted, vetted vendors managed seamlessly so every detail comes together." },
+  { icon: Music2, title: "Entertainment & Production", desc: "DJs, live bands, stage production and AV — engineered for unforgettable moments." },
+  { icon: Truck, title: "Logistics & Operations Management", desc: "Transport, setup, scheduling and on-site logistics handled with precision." },
+  { icon: Building2, title: "Corporate & Social Events", desc: "From boardroom launches to lavish weddings — bespoke planning for every occasion." },
+  { icon: ClipboardCheck, title: "On-the-Day Coordination", desc: "Our team runs the show so you can be fully present and enjoy your event." },
+  { icon: Camera, title: "Photography & Videography", desc: "Professional photography and videography to capture every special moment with clarity and creativity." },
   { icon: UtensilsCrossed, title: "Catering", desc: "Premium menus crafted by top chefs — from canapés to full-course dinners." },
-  { icon: Sparkles, title: "Decoration", desc: "Stunning themes, florals, lighting and stage design tailored to your event." },
-  { icon: Armchair, title: "Rentals", desc: "Chairs, tables, tents, linens, sound systems and everything in between." },
-  { icon: Mic2, title: "MC / Host", desc: "Professional hosts who keep your guests engaged from start to finish." },
   { icon: Shield, title: "Security", desc: "Trained, vetted security teams to keep your event safe and orderly." },
-  { icon: MapPin, title: "Venue Sourcing", desc: "We find and secure the perfect venue for your size, style and budget." },
   { icon: BedDouble, title: "Accommodation", desc: "Curated guest apartments and hotels for out-of-town attendees." },
+];
+
+const whyChoose = [
+  { icon: CheckCircle2, title: "End-to-End Service", desc: "Everything for your event under one roof — no juggling vendors." },
+  { icon: Award, title: "Creative Excellence", desc: "Original concepts and bold design that wow every guest." },
+  { icon: Users, title: "Professional Team", desc: "Experienced planners, designers and coordinators at your service." },
+  { icon: Network, title: "Reliable Network", desc: "A trusted ecosystem of vetted vendors and venue partners." },
+  { icon: Heart, title: "Client-Centered Approach", desc: "Your vision drives every decision we make." },
+  { icon: Zap, title: "Flawless Execution", desc: "Precision planning and on-the-day coordination that never misses." },
+];
+
+const approach = [
+  { icon: MessageSquare, title: "Consultation", desc: "We listen, understand your goals and define success." },
+  { icon: Lightbulb, title: "Concept Creation", desc: "We craft a creative direction unique to your event." },
+  { icon: ListChecks, title: "Planning & Coordination", desc: "Detailed planning, vendor coordination and timelines." },
+  { icon: PlayCircle, title: "Execution", desc: "Seamless on-the-day delivery managed by our team." },
+  { icon: BarChart3, title: "Evaluation", desc: "Post-event review to measure impact and capture learnings." },
 ];
 
 const vendors = [
