@@ -113,6 +113,71 @@ function ServicesPage() {
             </motion.div>
           ))}
         </div>
+        <div className="mt-10 text-center">
+          <Button variant="hero" size="xl" asChild>
+            <a href="#book">Plan Your Event <ArrowRight className="h-5 w-5" /></a>
+          </Button>
+        </div>
+      </section>
+
+      {/* Why Choose Maverick Event */}
+      <section className="bg-secondary/40">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <div className="text-center mb-12">
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Why Us</span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Why Choose Maverick Event</h2>
+            <p className="text-muted-foreground mt-3 max-w-xl mx-auto">Six reasons clients trust us with their most important moments.</p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {whyChoose.map((w, i) => (
+              <motion.div
+                key={w.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="rounded-2xl border border-border/60 bg-card p-6 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl gradient-primary">
+                  <w.icon className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-foreground mb-2">{w.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Approach */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+        <div className="text-center mb-14">
+          <span className="text-primary text-sm font-semibold uppercase tracking-wider">Our Process</span>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 text-foreground">Our Approach</h2>
+          <p className="text-muted-foreground mt-3 max-w-xl mx-auto">A proven five-step process from first conversation to final evaluation.</p>
+        </div>
+        <div className="relative">
+          <div className="hidden lg:block absolute top-7 left-0 right-0 h-px bg-border" />
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+            {approach.map((step, i) => (
+              <motion.div
+                key={step.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="relative text-center"
+              >
+                <div className="mx-auto mb-4 relative z-10 flex h-14 w-14 items-center justify-center rounded-full gradient-primary text-white font-display font-bold text-lg shadow-lg">
+                  {i + 1}
+                </div>
+                <step.icon className="h-5 w-5 text-primary mx-auto mb-2" />
+                <h3 className="font-display text-base font-bold text-foreground mb-2">{step.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Venue Section */}
