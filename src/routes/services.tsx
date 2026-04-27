@@ -268,7 +268,25 @@ function ServicesPage() {
       {/* Host Booking */}
       <HostBookingSection />
 
-      {/* Booking Form */}
+      {/* Big CTA */}
+      <section className="relative gradient-primary overflow-hidden">
+        <div className="mx-auto max-w-4xl px-4 py-20 md:px-8 md:py-28 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-white leading-tight uppercase">
+              Let's Create Something Extraordinary
+            </h2>
+            <p className="text-white/85 mt-5 max-w-xl mx-auto text-lg leading-relaxed">
+              Partner with Maverick Event to bring your vision to life.
+            </p>
+            <div className="mt-8">
+              <Button variant="gold" size="xl" asChild>
+                <a href="#book">Plan Your Event <ArrowRight className="h-5 w-5" /></a>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section id="book" className="mx-auto max-w-4xl px-4 py-16 md:px-8 md:py-24 scroll-mt-24">
         <div className="text-center mb-10">
           <span className="text-primary text-sm font-semibold uppercase tracking-wider">Book Now</span>
