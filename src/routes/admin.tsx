@@ -133,13 +133,12 @@ function AdminPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="img-upload">Upload image from your device</Label>
+                <Label htmlFor="img-upload">Upload image from gallery or camera</Label>
                 <input
                   ref={fileInputRef}
                   id="img-upload"
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  capture="environment"
+                  accept="image/png,image/jpeg,image/jpg"
                   onChange={handleFileUpload}
                   className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
                 />
