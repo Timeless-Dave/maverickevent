@@ -156,13 +156,18 @@ function AdminPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-20">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
-        <div className="flex items-center gap-3 mb-2">
-          <LayoutDashboard className="h-7 w-7 text-primary" />
-          <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">Admin Panel</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <LayoutDashboard className="h-7 w-7 text-primary" />
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">Admin Panel</h1>
+          </div>
+          <p className="text-muted-foreground">Manage events for Maverick Event. Changes appear instantly on the Events page.</p>
+          <Badge variant="outline" className="mt-2 text-xs">Admin Session Active</Badge>
         </div>
-        <p className="text-muted-foreground">Manage events for Maverick Event. Changes appear instantly on the Events page.</p>
-        <Badge variant="outline" className="mt-2 text-xs">Testing Mode — No Auth Required</Badge>
+        <Button variant="outline" onClick={handleLogout} className="self-start">
+          <LogOut className="h-4 w-4" /> Logout
+        </Button>
       </motion.div>
 
       <div className="grid gap-10 lg:grid-cols-2">
