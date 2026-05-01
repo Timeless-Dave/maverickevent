@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Plus, Trash2, CalendarPlus, LayoutDashboard } from "lucide-react";
+import { useState, useRef } from "react";
+import { Plus, Trash2, CalendarPlus, LayoutDashboard, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,6 +35,8 @@ const defaultForm = {
 function AdminPage() {
   const [form, setForm] = useState(defaultForm);
   const [customs, setCustoms] = useState(getCustomEvents());
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const allEvents = getAllEvents();
 
   const handleAdd = (e: React.FormEvent) => {
@@ -57,11 +59,29 @@ function AdminPage() {
     addCustomEvent(newEvent);
     setCustoms(getCustomEvents());
     setForm(defaultForm);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const handleDelete = (id: string) => {
     deleteCustomEvent(id);
     setCustoms(getCustomEvents());
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setUploadError(null);
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(file.type)) {
+      setUploadError("Please upload a JPG, PNG or WEBP image.");
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setUploadError("Image must be smaller than 3MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => set("image", reader.result as string);
+    reader.readAsDataURL(file);
   };
 
   const set = (key: string, val: string) => setForm((f) => ({ ...f, [key]: val }));
@@ -107,15 +127,45 @@ function AdminPage() {
                 <Label htmlFor="loc">Location</Label>
                 <Input id="loc" required value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="e.g. The Grand Arena, Lagos" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="cat">Category</Label>
-                  <Input id="cat" value={form.category} onChange={(e) => set("category", e.target.value)} placeholder="BBQ" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="img">Image URL</Label>
-                  <Input id="img" value={form.image} onChange={(e) => set("image", e.target.value)} placeholder="https://..." />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="cat">Category</Label>
+                <Input id="cat" value={form.category} onChange={(e) => set("category", e.target.value)} placeholder="BBQ" />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="img-upload">Upload image from your device</Label>
+                <input
+                  ref={fileInputRef}
+                  id="img-upload"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  capture="environment"
+                  onChange={handleFileUpload}
+                  className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
+                />
+                {uploadError && <p className="text-xs text-destructive">{uploadError}</p>}
+                {form.image && (
+                  <div className="relative mt-2 rounded-lg overflow-hidden border border-border">
+                    <img src={form.image} alt="Event preview" className="w-full h-40 object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => { set("image", ""); if (fileInputRef.current) fileInputRef.current.value = ""; }}
+                      className="absolute top-2 right-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-black"
+                      aria-label="Remove image"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+                <details className="text-xs text-muted-foreground">
+                  <summary className="cursor-pointer hover:text-foreground">Or paste an image URL instead</summary>
+                  <Input
+                    className="mt-2"
+                    value={form.image.startsWith("data:") ? "" : form.image}
+                    onChange={(e) => set("image", e.target.value)}
+                    placeholder="https://..."
+                  />
+                </details>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
