@@ -46,8 +46,8 @@ export function Footer() {
           <div>
             <h4 className="font-display text-sm font-semibold mb-4 text-foreground">Contact</h4>
             <div className="space-y-2 text-sm text-muted-foreground">
-              <a href="mailto:Contactmaverickgrills@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors break-all">
-                <Mail className="h-4 w-4 shrink-0" />Contactmaverickgrills@gmail.com
+              <a href="mailto:Maverickevent3@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors break-all">
+                <Mail className="h-4 w-4 shrink-0" />Maverickevent3@gmail.com
               </a>
               <a href="tel:+2348064544333" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Phone className="h-4 w-4 shrink-0" />08064544333
@@ -65,7 +65,7 @@ export function Footer() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <a
-                      href="https://www.facebook.com/maverickfamily"
+                      href="https://www.facebook.com/share/1AtNKq5SyY/?mibextid=wwXIfr"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Follow us on Facebook"

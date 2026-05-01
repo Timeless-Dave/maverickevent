@@ -44,10 +44,10 @@ function ContactPage() {
       <div className="grid gap-10 lg:grid-cols-5">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 space-y-4">
           {[
-            { icon: Mail, label: "Email", value: "Contactmaverickgrills@gmail.com", href: "mailto:Contactmaverickgrills@gmail.com" },
+            { icon: Mail, label: "Email", value: "Maverickevent3@gmail.com", href: "mailto:Maverickevent3@gmail.com" },
             { icon: Phone, label: "Phone", value: "08064544333", href: "tel:+2348064544333" },
             { icon: MessageCircle, label: "WhatsApp", value: "Chat with us on WhatsApp", href: "https://wa.me/2348064544333?text=" + encodeURIComponent("Hello, I'm interested in your services. I would like to make an inquiry."), external: true },
-            { icon: FacebookIcon, label: "Facebook", value: "Maverick Family", href: "https://www.facebook.com/maverickfamily", external: true },
+            { icon: FacebookIcon, label: "Facebook", value: "Maverick Family", href: "https://www.facebook.com/share/1AtNKq5SyY/?mibextid=wwXIfr", external: true },
             { icon: MapPin, label: "Location", value: "Lagos, Nigeria" },
           ].map((c) => {
             const Wrapper: any = c.href ? "a" : "div";

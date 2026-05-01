@@ -32,6 +32,7 @@ const services = [
   { icon: Building2, title: "Corporate & Social Events", desc: "From boardroom launches to lavish weddings — bespoke planning for every occasion." },
   { icon: ClipboardCheck, title: "On-the-Day Coordination", desc: "Our team runs the show so you can be fully present and enjoy your event." },
   { icon: Camera, title: "Photography & Videography", desc: "Professional photography and videography to capture every special moment with clarity and creativity." },
+  { icon: Mic2, title: "Event Hosting", desc: "Professional event hosting and MC services for weddings, corporate events, and special occasions." },
   { icon: UtensilsCrossed, title: "Catering", desc: "Premium menus crafted by top chefs — from canapés to full-course dinners." },
   { icon: Shield, title: "Security", desc: "Trained, vetted security teams to keep your event safe and orderly." },
   { icon: BedDouble, title: "Accommodation", desc: "Curated guest apartments and hotels for out-of-town attendees." },
