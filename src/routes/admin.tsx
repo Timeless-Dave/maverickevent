@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { useState, useRef } from "react";
-import { Plus, Trash2, CalendarPlus, LayoutDashboard, Upload, X } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Plus, Trash2, CalendarPlus, LayoutDashboard, Upload, X, Lock, LogOut, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,10 +33,78 @@ const defaultForm = {
 };
 
 function AdminPage() {
+  const [authed, setAuthed] = useState(false);
+  const [passcode, setPasscode] = useState("");
+  const [authError, setAuthError] = useState("");
   const [form, setForm] = useState(defaultForm);
   const [customs, setCustoms] = useState(getCustomEvents());
   const [uploadError, setUploadError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && sessionStorage.getItem("mv-admin-auth") === "ok") {
+      setAuthed(true);
+    }
+  }, []);
+
+  const handleUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passcode === "Maverick2026") {
+      sessionStorage.setItem("mv-admin-auth", "ok");
+      setAuthed(true);
+      setAuthError("");
+      setPasscode("");
+    } else {
+      setAuthError("Access Denied. Incorrect passcode.");
+    }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("mv-admin-auth");
+    setAuthed(false);
+  };
+
+  if (!authed) {
+    return (
+      <div className="mx-auto flex min-h-[80vh] max-w-md items-center justify-center px-4 py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full rounded-2xl border border-border bg-card p-6 md:p-8 shadow-xl"
+        >
+          <div className="mb-6 flex flex-col items-center text-center">
+            <div className="mb-3 rounded-full bg-primary/10 p-3">
+              <Lock className="h-7 w-7 text-primary" />
+            </div>
+            <h1 className="font-display text-2xl font-bold text-foreground">Admin Access</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Enter the admin passcode to continue.</p>
+          </div>
+          <form onSubmit={handleUnlock} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="passcode">Passcode</Label>
+              <Input
+                id="passcode"
+                type="password"
+                value={passcode}
+                onChange={(e) => setPasscode(e.target.value)}
+                placeholder="Enter admin passcode"
+                autoFocus
+              />
+            </div>
+            {authError && (
+              <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
+                {authError}
+              </p>
+            )}
+            <Button type="submit" variant="hero" size="lg" className="w-full">
+              <ShieldCheck className="h-4 w-4" /> Unlock Admin Access
+            </Button>
+          </form>
+        </motion.div>
+      </div>
+    );
+  }
+
   const allEvents = getAllEvents();
 
   const handleAdd = (e: React.FormEvent) => {
@@ -88,13 +156,18 @@ function AdminPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-20">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
-        <div className="flex items-center gap-3 mb-2">
-          <LayoutDashboard className="h-7 w-7 text-primary" />
-          <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">Admin Panel</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <LayoutDashboard className="h-7 w-7 text-primary" />
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">Admin Panel</h1>
+          </div>
+          <p className="text-muted-foreground">Manage events for Maverick Event. Changes appear instantly on the Events page.</p>
+          <Badge variant="outline" className="mt-2 text-xs">Admin Session Active</Badge>
         </div>
-        <p className="text-muted-foreground">Manage events for Maverick Event. Changes appear instantly on the Events page.</p>
-        <Badge variant="outline" className="mt-2 text-xs">Testing Mode — No Auth Required</Badge>
+        <Button variant="outline" onClick={handleLogout} className="self-start">
+          <LogOut className="h-4 w-4" /> Logout
+        </Button>
       </motion.div>
 
       <div className="grid gap-10 lg:grid-cols-2">
