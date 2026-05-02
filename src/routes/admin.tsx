@@ -327,6 +327,44 @@ function AdminPage() {
           </div>
         </motion.div>
       </div>
+        </TabsContent>
+
+        <TabsContent value="payments">
+          <PaymentsPanel
+            payments={payments}
+            filter={paymentFilter}
+            setFilter={setPaymentFilter}
+            onAction={handlePaymentAction}
+            onDelete={handlePaymentDelete}
+            onPreview={setPreviewPayment}
+          />
+        </TabsContent>
+      </Tabs>
+
+      <Dialog open={!!previewPayment} onOpenChange={(o) => !o && setPreviewPayment(null)}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="font-display">Payment Proof — {previewPayment?.fullName}</DialogTitle>
+          </DialogHeader>
+          {previewPayment?.proofImage ? (
+            <img src={previewPayment.proofImage} alt="Payment proof" className="w-full rounded-lg border border-border" />
+          ) : (
+            <p className="text-sm text-muted-foreground">No proof image uploaded.</p>
+          )}
+          {previewPayment && (
+            <div className="text-sm text-muted-foreground space-y-1 pt-2 border-t border-border">
+              <p><span className="text-foreground font-medium">Event:</span> {previewPayment.eventName}</p>
+              <p><span className="text-foreground font-medium">Tier:</span> {previewPayment.ticketType} × {previewPayment.quantity}</p>
+              <p><span className="text-foreground font-medium">Amount:</span> ₦{previewPayment.amount.toLocaleString()}</p>
+              <p><span className="text-foreground font-medium">Phone:</span> {previewPayment.phone}</p>
+              <p><span className="text-foreground font-medium">Email:</span> {previewPayment.email}</p>
+              {previewPayment.confirmationCode && (
+                <p><span className="text-foreground font-medium">Ticket Code:</span> {previewPayment.confirmationCode}</p>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
