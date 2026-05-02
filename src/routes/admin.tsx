@@ -43,7 +43,32 @@ function AdminPage() {
   const [form, setForm] = useState(defaultForm);
   const [customs, setCustoms] = useState(getCustomEvents());
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [payments, setPayments] = useState<TicketPayment[]>([]);
+  const [paymentFilter, setPaymentFilter] = useState<PaymentStatus | "all">("all");
+  const [previewPayment, setPreviewPayment] = useState<TicketPayment | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") setPayments(getPayments());
+  }, []);
+
+  const refreshPayments = () => setPayments(getPayments());
+
+  const handlePaymentAction = (id: string, status: PaymentStatus) => {
+    const updated = updatePaymentStatus(id, status);
+    refreshPayments();
+    if (status === "approved" && updated) {
+      toast.success(`Payment approved · Ticket ${updated.confirmationCode}`);
+    } else if (status === "rejected") {
+      toast.error("Payment rejected");
+    }
+  };
+
+  const handlePaymentDelete = (id: string) => {
+    deletePayment(id);
+    refreshPayments();
+  };
+
 
   useEffect(() => {
     if (typeof window !== "undefined" && sessionStorage.getItem("mv-admin-auth") === "ok") {
