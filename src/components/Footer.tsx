@@ -30,7 +30,7 @@ export function Footer() {
               <span className="font-display text-lg font-bold gradient-text uppercase">Maverick Event</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Professional event management, production, and ticketed experiences for corporate and social occasions.
+              Premium grill events and unforgettable food experiences for everyone who loves great flavors.
             </p>
           </div>
 
