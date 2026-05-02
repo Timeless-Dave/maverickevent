@@ -1,14 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
-import { Plus, Trash2, CalendarPlus, LayoutDashboard, Upload, X, Lock, LogOut, ShieldCheck } from "lucide-react";
+import { Plus, Trash2, CalendarPlus, LayoutDashboard, Upload, X, Lock, LogOut, ShieldCheck, Receipt, Check, XCircle, Eye, Clock as ClockIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { addCustomEvent, deleteCustomEvent, getCustomEvents, getAllEvents } from "@/lib/events-store";
 import type { EventData } from "@/lib/events-data";
+import { getPayments, updatePaymentStatus, deletePayment, type TicketPayment, type PaymentStatus } from "@/lib/payments-store";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
