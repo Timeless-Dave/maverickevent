@@ -199,6 +199,20 @@ function AdminPage() {
         </Button>
       </motion.div>
 
+      <Tabs defaultValue="events" className="w-full">
+        <TabsList className="mb-6">
+          <TabsTrigger value="events" className="gap-2"><CalendarPlus className="h-4 w-4" /> Events</TabsTrigger>
+          <TabsTrigger value="payments" className="gap-2">
+            <Receipt className="h-4 w-4" /> Ticket Payments
+            {payments.filter((p) => p.status === "pending").length > 0 && (
+              <Badge className="ml-1 h-5 px-1.5 text-[10px] bg-primary text-primary-foreground border-0">
+                {payments.filter((p) => p.status === "pending").length}
+              </Badge>
+            )}
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="events">
       <div className="grid gap-10 lg:grid-cols-2">
         {/* Add Event Form */}
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
