@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, MessageCircle, Loader2 } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, MessageCircle, Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import type { EventData } from "@/lib/events-data";
+import { addPayment } from "@/lib/payments-store";
 
 interface TicketModalProps {
   event: EventData;
@@ -29,9 +30,13 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     event.prices.free !== undefined ? "free" : "regular"
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [proofImage, setProofImage] = useState<string>("");
+  const [proofError, setProofError] = useState<string | null>(null);
+  const proofRef = useRef<HTMLInputElement>(null);
 
   const tierPrice = selectedTier === "free" ? 0 : selectedTier === "vip" ? event.prices.vip : event.prices.regular;
   const total = tierPrice * quantity;
+  const requiresProof = total > 0;
 
   function resetForm() {
     setStep("form");
@@ -40,11 +45,31 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     setPhone("");
     setQuantity(1);
     setSelectedTier(event.prices.free !== undefined ? "free" : "regular");
+    setProofImage("");
+    setProofError(null);
+    if (proofRef.current) proofRef.current.value = "";
   }
 
   function handleOpenChange(val: boolean) {
     if (!val) resetForm();
     onOpenChange(val);
+  }
+
+  function handleProofUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    setProofError(null);
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/jpg", "image/webp"].includes(file.type)) {
+      setProofError("Please upload a JPG, PNG or WEBP image.");
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setProofError("Image must be smaller than 3MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setProofImage(reader.result as string);
+    reader.readAsDataURL(file);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -53,7 +78,24 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
       toast.error("Please fill in all fields");
       return;
     }
+    if (requiresProof && !proofImage) {
+      toast.error("Please upload your payment proof");
+      return;
+    }
     setIsSubmitting(true);
+
+    // Save submission for admin review
+    addPayment({
+      fullName: name,
+      phone,
+      email,
+      eventId: event.id,
+      eventName: event.title,
+      ticketType: selectedTier,
+      quantity,
+      amount: total,
+      proofImage: proofImage || "",
+    });
 
     const lines = [
       "🎉 New Event Request",
@@ -159,6 +201,37 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
                   </Button>
                 </div>
               </div>
+
+              {requiresProof && (
+                <div className="space-y-2">
+                  <Label htmlFor="proof-upload" className="flex items-center gap-1.5">
+                    <Upload className="h-3.5 w-3.5 text-primary" /> Payment Proof (screenshot)
+                  </Label>
+                  <input
+                    ref={proofRef}
+                    id="proof-upload"
+                    type="file"
+                    accept="image/png,image/jpeg,image/jpg,image/webp"
+                    onChange={handleProofUpload}
+                    className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
+                  />
+                  {proofError && <p className="text-xs text-destructive">{proofError}</p>}
+                  {proofImage && (
+                    <div className="relative mt-2 rounded-lg overflow-hidden border border-border">
+                      <img src={proofImage} alt="Payment proof" className="w-full max-h-40 object-contain bg-secondary/30" />
+                      <button
+                        type="button"
+                        onClick={() => { setProofImage(""); if (proofRef.current) proofRef.current.value = ""; }}
+                        className="absolute top-2 right-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-black"
+                        aria-label="Remove proof"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                  <p className="text-[11px] text-muted-foreground">Upload a screenshot of your transfer/payment. Admin will verify and approve your ticket.</p>
+                </div>
+              )}
 
               <div className="flex items-center justify-between rounded-lg bg-primary/10 p-3">
                 <span className="text-sm font-medium text-foreground">Total</span>
