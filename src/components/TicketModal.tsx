@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, MessageCircle, Loader2 } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, MessageCircle, Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import type { EventData } from "@/lib/events-data";
+import { addPayment } from "@/lib/payments-store";
 
 interface TicketModalProps {
   event: EventData;
@@ -29,9 +30,13 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     event.prices.free !== undefined ? "free" : "regular"
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [proofImage, setProofImage] = useState<string>("");
+  const [proofError, setProofError] = useState<string | null>(null);
+  const proofRef = useRef<HTMLInputElement>(null);
 
   const tierPrice = selectedTier === "free" ? 0 : selectedTier === "vip" ? event.prices.vip : event.prices.regular;
   const total = tierPrice * quantity;
+  const requiresProof = total > 0;
 
   function resetForm() {
     setStep("form");
@@ -40,11 +45,31 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     setPhone("");
     setQuantity(1);
     setSelectedTier(event.prices.free !== undefined ? "free" : "regular");
+    setProofImage("");
+    setProofError(null);
+    if (proofRef.current) proofRef.current.value = "";
   }
 
   function handleOpenChange(val: boolean) {
     if (!val) resetForm();
     onOpenChange(val);
+  }
+
+  function handleProofUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    setProofError(null);
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/jpg", "image/webp"].includes(file.type)) {
+      setProofError("Please upload a JPG, PNG or WEBP image.");
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setProofError("Image must be smaller than 3MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setProofImage(reader.result as string);
+    reader.readAsDataURL(file);
   }
 
   async function handleSubmit(e: React.FormEvent) {
