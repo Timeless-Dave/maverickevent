@@ -78,7 +78,24 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
       toast.error("Please fill in all fields");
       return;
     }
+    if (requiresProof && !proofImage) {
+      toast.error("Please upload your payment proof");
+      return;
+    }
     setIsSubmitting(true);
+
+    // Save submission for admin review
+    addPayment({
+      fullName: name,
+      phone,
+      email,
+      eventId: event.id,
+      eventName: event.title,
+      ticketType: selectedTier,
+      quantity,
+      amount: total,
+      proofImage: proofImage || "",
+    });
 
     const lines = [
       "🎉 New Event Request",
