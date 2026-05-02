@@ -26,7 +26,7 @@ const defaultForm = {
   date: "",
   time: "",
   location: "",
-  category: "BBQ",
+  category: "Corporate",
   image: "",
   regular: "",
   vip: "",
@@ -180,7 +180,7 @@ function AdminPage() {
             <form onSubmit={handleAdd} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="title">Event Title</Label>
-                <Input id="title" required value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. BBQ Night Special" />
+                <Input id="title" required value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Annual Corporate Gala" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="desc">Description</Label>
@@ -202,7 +202,7 @@ function AdminPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="cat">Category</Label>
-                <Input id="cat" value={form.category} onChange={(e) => set("category", e.target.value)} placeholder="BBQ" />
+                <Input id="cat" value={form.category} onChange={(e) => set("category", e.target.value)} placeholder="Corporate" />
               </div>
 
               <div className="space-y-2">
