@@ -368,3 +368,162 @@ function AdminPage() {
     </div>
   );
 }
+
+function statusBadge(status: PaymentStatus) {
+  if (status === "approved") return <Badge className="bg-green-500/15 text-green-600 dark:text-green-400 border-0 gap-1"><Check className="h-3 w-3" /> Approved</Badge>;
+  if (status === "rejected") return <Badge className="bg-destructive/15 text-destructive border-0 gap-1"><XCircle className="h-3 w-3" /> Rejected</Badge>;
+  return <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-0 gap-1"><ClockIcon className="h-3 w-3" /> Pending</Badge>;
+}
+
+interface PaymentsPanelProps {
+  payments: TicketPayment[];
+  filter: PaymentStatus | "all";
+  setFilter: (f: PaymentStatus | "all") => void;
+  onAction: (id: string, status: PaymentStatus) => void;
+  onDelete: (id: string) => void;
+  onPreview: (p: TicketPayment) => void;
+}
+
+function PaymentsPanel({ payments, filter, setFilter, onAction, onDelete, onPreview }: PaymentsPanelProps) {
+  const filtered = filter === "all" ? payments : payments.filter((p) => p.status === filter);
+  const counts = {
+    all: payments.length,
+    pending: payments.filter((p) => p.status === "pending").length,
+    approved: payments.filter((p) => p.status === "approved").length,
+    rejected: payments.filter((p) => p.status === "rejected").length,
+  };
+
+  return (
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+      <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
+            <Receipt className="h-5 w-5 text-primary" /> Ticket Payments
+          </h2>
+          <p className="text-sm text-muted-foreground">Verify uploaded payment proofs and approve tickets.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {(["all", "pending", "approved", "rejected"] as const).map((f) => (
+            <Button
+              key={f}
+              type="button"
+              variant={filter === f ? "default" : "outline"}
+              size="sm"
+              onClick={() => setFilter(f)}
+              className="capitalize"
+            >
+              {f} <span className="ml-1.5 opacity-70 text-xs">{counts[f]}</span>
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border p-10 text-center">
+          <Receipt className="h-8 w-8 text-muted-foreground/50 mx-auto mb-2" />
+          <p className="text-sm text-muted-foreground">No ticket payments {filter !== "all" ? `with status "${filter}"` : "yet"}.</p>
+        </div>
+      ) : (
+        <>
+          {/* Mobile cards */}
+          <div className="grid gap-3 md:hidden">
+            {filtered.map((p) => (
+              <div key={p.id} className="rounded-xl border border-border bg-card p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-foreground truncate">{p.fullName}</p>
+                    <p className="text-xs text-muted-foreground truncate">{p.email}</p>
+                    <p className="text-xs text-muted-foreground">{p.phone}</p>
+                  </div>
+                  {statusBadge(p.status)}
+                </div>
+                <div className="text-xs text-muted-foreground space-y-0.5 border-t border-border pt-2">
+                  <p><span className="text-foreground font-medium">Event:</span> {p.eventName}</p>
+                  <p><span className="text-foreground font-medium">Tier:</span> {p.ticketType} × {p.quantity}</p>
+                  <p><span className="text-foreground font-medium">Amount:</span> ₦{p.amount.toLocaleString()}</p>
+                  {p.confirmationCode && <p><span className="text-foreground font-medium">Code:</span> {p.confirmationCode}</p>}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" onClick={() => onPreview(p)} disabled={!p.proofImage}>
+                    <Eye className="h-3.5 w-3.5" /> Proof
+                  </Button>
+                  {p.status === "pending" && (
+                    <>
+                      <Button size="sm" variant="default" onClick={() => onAction(p.id, "approved")}>
+                        <Check className="h-3.5 w-3.5" /> Approve
+                      </Button>
+                      <Button size="sm" variant="outline" className="text-destructive border-destructive/30 hover:bg-destructive/10" onClick={() => onAction(p.id, "rejected")}>
+                        <XCircle className="h-3.5 w-3.5" /> Reject
+                      </Button>
+                    </>
+                  )}
+                  <Button size="sm" variant="ghost" className="text-destructive ml-auto" onClick={() => onDelete(p.id)}>
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden md:block rounded-xl border border-border bg-card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-secondary/50 text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="text-left px-4 py-3 font-semibold">Customer</th>
+                    <th className="text-left px-4 py-3 font-semibold">Event</th>
+                    <th className="text-left px-4 py-3 font-semibold">Tier</th>
+                    <th className="text-left px-4 py-3 font-semibold">Amount</th>
+                    <th className="text-left px-4 py-3 font-semibold">Status</th>
+                    <th className="text-right px-4 py-3 font-semibold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((p) => (
+                    <tr key={p.id} className="border-t border-border hover:bg-secondary/30">
+                      <td className="px-4 py-3">
+                        <p className="font-medium text-foreground">{p.fullName}</p>
+                        <p className="text-xs text-muted-foreground">{p.email}</p>
+                        <p className="text-xs text-muted-foreground">{p.phone}</p>
+                      </td>
+                      <td className="px-4 py-3 text-foreground">{p.eventName}</td>
+                      <td className="px-4 py-3 capitalize text-foreground">{p.ticketType} × {p.quantity}</td>
+                      <td className="px-4 py-3 font-semibold text-foreground">₦{p.amount.toLocaleString()}</td>
+                      <td className="px-4 py-3">
+                        {statusBadge(p.status)}
+                        {p.confirmationCode && (
+                          <p className="text-[10px] text-muted-foreground mt-1">{p.confirmationCode}</p>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex justify-end gap-1.5">
+                          <Button size="sm" variant="outline" onClick={() => onPreview(p)} disabled={!p.proofImage}>
+                            <Eye className="h-3.5 w-3.5" />
+                          </Button>
+                          {p.status === "pending" && (
+                            <>
+                              <Button size="sm" onClick={() => onAction(p.id, "approved")}>
+                                <Check className="h-3.5 w-3.5" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="text-destructive border-destructive/30 hover:bg-destructive/10" onClick={() => onAction(p.id, "rejected")}>
+                                <XCircle className="h-3.5 w-3.5" />
+                              </Button>
+                            </>
+                          )}
+                          <Button size="sm" variant="ghost" className="text-destructive" onClick={() => onDelete(p.id)}>
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
+    </motion.div>
+  );
+}
