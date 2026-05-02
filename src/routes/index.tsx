@@ -34,13 +34,13 @@ function HomePage() {
             className="max-w-2xl"
           >
             <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm mb-6">
-              <Sparkles className="h-4 w-4" /> One-Stop Event Planning
+              <Sparkles className="h-4 w-4" /> Professional Event Management
             </span>
             <h1 className="font-display text-4xl font-extrabold text-white md:text-6xl lg:text-7xl leading-[1.1] mb-6 uppercase">
-              We Plan and Manage<br />Your <span className="italic">Event</span> from Start to Finish
+              Crafting Extraordinary<br /><span className="italic">Event</span> Experiences
             </h1>
             <p className="text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
-              Catering, decoration, venue, security, MC, accommodation — everything you need for an unforgettable event, handled by one trusted team.
+              Maverick Event delivers complete event planning, production, hosting, entertainment, logistics, and memorable experiences for corporate and social occasions.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button variant="gold" size="xl" asChild>
