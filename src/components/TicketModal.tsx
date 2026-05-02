@@ -202,6 +202,37 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
                 </div>
               </div>
 
+              {requiresProof && (
+                <div className="space-y-2">
+                  <Label htmlFor="proof-upload" className="flex items-center gap-1.5">
+                    <Upload className="h-3.5 w-3.5 text-primary" /> Payment Proof (screenshot)
+                  </Label>
+                  <input
+                    ref={proofRef}
+                    id="proof-upload"
+                    type="file"
+                    accept="image/png,image/jpeg,image/jpg,image/webp"
+                    onChange={handleProofUpload}
+                    className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
+                  />
+                  {proofError && <p className="text-xs text-destructive">{proofError}</p>}
+                  {proofImage && (
+                    <div className="relative mt-2 rounded-lg overflow-hidden border border-border">
+                      <img src={proofImage} alt="Payment proof" className="w-full max-h-40 object-contain bg-secondary/30" />
+                      <button
+                        type="button"
+                        onClick={() => { setProofImage(""); if (proofRef.current) proofRef.current.value = ""; }}
+                        className="absolute top-2 right-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-black"
+                        aria-label="Remove proof"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                  <p className="text-[11px] text-muted-foreground">Upload a screenshot of your transfer/payment. Admin will verify and approve your ticket.</p>
+                </div>
+              )}
+
               <div className="flex items-center justify-between rounded-lg bg-primary/10 p-3">
                 <span className="text-sm font-medium text-foreground">Total</span>
                 <span className="text-lg font-bold text-primary">
