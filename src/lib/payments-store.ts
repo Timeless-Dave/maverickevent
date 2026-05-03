@@ -38,6 +38,15 @@ export function getPayments(): TicketPayment[] {
   return [...payments].sort((a, b) => b.createdAt - a.createdAt);
 }
 
+export function getPaymentById(id: string): TicketPayment | undefined {
+  return payments.find((p) => p.id === id);
+}
+
+export function getPaymentByCode(code: string): TicketPayment | undefined {
+  const c = code.trim().toUpperCase();
+  return payments.find((p) => p.confirmationCode?.toUpperCase() === c);
+}
+
 export function addPayment(p: Omit<TicketPayment, "id" | "status" | "createdAt">): TicketPayment {
   const entry: TicketPayment = {
     ...p,
