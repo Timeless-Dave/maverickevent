@@ -41,7 +41,6 @@ function AdminPage() {
   const [passcode, setPasscode] = useState("");
   const [authError, setAuthError] = useState("");
   const [form, setForm] = useState(defaultForm);
-  const [customs, setCustoms] = useState(getCustomEvents());
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [payments, setPayments] = useState<TicketPayment[]>([]);
@@ -135,9 +134,6 @@ function AdminPage() {
       </div>
     );
   }
-
-  const allEvents = getAllEvents();
-
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     const newEvent: EventData = {
@@ -318,27 +314,24 @@ function AdminPage() {
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
           <h2 className="font-display text-xl font-bold text-foreground mb-4">All Events ({allEvents.length})</h2>
           <div className="space-y-3 max-h-[700px] overflow-y-auto pr-2">
-            {allEvents.map((event) => {
-              const isCustom = customs.some((c) => c.id === event.id);
-              return (
-                <div key={event.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 transition-all hover:shadow-sm">
-                  <img src={event.image} alt={event.title} className="h-14 w-14 rounded-lg object-cover shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground truncate">{event.title}</p>
-                    <p className="text-xs text-muted-foreground">{event.date} · {event.location}</p>
-                    <div className="flex gap-2 mt-1">
-                      <Badge variant="outline" className="text-[10px]">{event.category}</Badge>
-                      {isCustom && <Badge className="text-[10px] bg-primary/10 text-primary border-0">Custom</Badge>}
-                    </div>
+            {eventsLoading && allEvents.length === 0 && (
+              <p className="text-sm text-muted-foreground">Loading events...</p>
+            )}
+            {allEvents.map((event) => (
+              <div key={event.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 transition-all hover:shadow-sm">
+                <img src={event.image} alt={event.title} className="h-14 w-14 rounded-lg object-cover shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-foreground truncate">{event.title}</p>
+                  <p className="text-xs text-muted-foreground">{event.date} · {event.location}</p>
+                  <div className="flex gap-2 mt-1">
+                    <Badge variant="outline" className="text-[10px]">{event.category}</Badge>
                   </div>
-                  {isCustom && (
-                    <Button variant="ghost" size="icon" className="text-destructive hover:bg-destructive/10 shrink-0" onClick={() => handleDelete(event.id)}>
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  )}
                 </div>
-              );
-            })}
+                <Button variant="ghost" size="icon" className="text-destructive hover:bg-destructive/10 shrink-0" onClick={() => handleDelete(event.id)}>
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>
