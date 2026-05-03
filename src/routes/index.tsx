@@ -10,7 +10,6 @@ import { EventCard } from "@/components/EventCard";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { testimonials } from "@/lib/events-data";
 import { useEvents } from "@/lib/events-store";
-import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
