@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { EventCard } from "@/components/EventCard";
-import { getAllEvents } from "@/lib/events-store";
+import { useEvents } from "@/lib/events-store";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/events")({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/events")({
 });
 
 function EventsPage() {
-  const allEvents = getAllEvents();
+  const { events: allEvents, loading } = useEvents();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
@@ -77,7 +77,11 @@ function EventsPage() {
         ))}
       </div>
 
-      {filtered.length === 0 ? (
+      {loading ? (
+        <div className="flex items-center justify-center py-20 text-muted-foreground gap-2">
+          <Loader2 className="h-5 w-5 animate-spin" /> Loading events...
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="text-center py-20 text-muted-foreground">
           <p className="text-lg font-medium">No events found</p>
           <p className="text-sm mt-1">Try adjusting your search or filters</p>

@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { TicketModal } from "@/components/TicketModal";
-import { getEventByIdFromStore } from "@/lib/events-store";
+import { fetchEventById } from "@/lib/events-store";
 import { useState } from "react";
 
 export const Route = createFileRoute("/events/$eventId")({
-  loader: ({ params }) => {
-    const event = getEventByIdFromStore(params.eventId);
+  loader: async ({ params }) => {
+    const event = await fetchEventById(params.eventId);
     if (!event) throw notFound();
     return event;
   },
