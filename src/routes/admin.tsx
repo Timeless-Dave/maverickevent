@@ -43,10 +43,12 @@ function AdminPage() {
   const [form, setForm] = useState(defaultForm);
   const [customs, setCustoms] = useState(getCustomEvents());
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [payments, setPayments] = useState<TicketPayment[]>([]);
   const [paymentFilter, setPaymentFilter] = useState<PaymentStatus | "all">("all");
   const [previewPayment, setPreviewPayment] = useState<TicketPayment | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { events: allEvents, loading: eventsLoading } = useEvents();
 
   useEffect(() => {
     if (typeof window !== "undefined") setPayments(getPayments());
@@ -136,7 +138,7 @@ function AdminPage() {
 
   const allEvents = getAllEvents();
 
-  const handleAdd = (e: React.FormEvent) => {
+  const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     const newEvent: EventData = {
       id: `custom-${Date.now().toString(36)}`,
@@ -153,15 +155,28 @@ function AdminPage() {
         vip: parseInt(form.vip) || 15000,
       },
     };
-    addCustomEvent(newEvent);
-    setCustoms(getCustomEvents());
-    setForm(defaultForm);
-    if (fileInputRef.current) fileInputRef.current.value = "";
+    setSubmitting(true);
+    try {
+      await addEvent(newEvent);
+      toast.success("Event published — visible on all devices");
+      setForm(defaultForm);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to publish event. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleDelete = (id: string) => {
-    deleteCustomEvent(id);
-    setCustoms(getCustomEvents());
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteEvent(id);
+      toast.success("Event deleted");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to delete event");
+    }
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
