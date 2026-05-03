@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "@tanstack/react-router";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, MessageCircle, Loader2, Upload, X } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, CheckCircle, Minus, Plus, Loader2, Upload, X, Copy, Building2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import type { EventData } from "@/lib/events-data";
 import { addPayment } from "@/lib/payments-store";
@@ -16,12 +17,17 @@ interface TicketModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-type Step = "form" | "confirmation";
+type Step = "tier" | "payment" | "confirmation";
 
-const WHATSAPP_PHONE = "2348064544333";
+const BANK = {
+  name: "GTBank (GTB)",
+  account: "D Maverick Integrated Concepts",
+  number: "0700091954",
+};
 
 export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
-  const [step, setStep] = useState<Step>("form");
+  const navigate = useNavigate();
+  const [step, setStep] = useState<Step>("tier");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -32,6 +38,7 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [proofImage, setProofImage] = useState<string>("");
   const [proofError, setProofError] = useState<string | null>(null);
+  const [savedPaymentId, setSavedPaymentId] = useState<string>("");
   const proofRef = useRef<HTMLInputElement>(null);
 
   const tierPrice = selectedTier === "free" ? 0 : selectedTier === "vip" ? event.prices.vip : event.prices.regular;
@@ -39,14 +46,10 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
   const requiresProof = total > 0;
 
   function resetForm() {
-    setStep("form");
-    setName("");
-    setEmail("");
-    setPhone("");
-    setQuantity(1);
+    setStep("tier");
+    setName(""); setEmail(""); setPhone(""); setQuantity(1);
     setSelectedTier(event.prices.free !== undefined ? "free" : "regular");
-    setProofImage("");
-    setProofError(null);
+    setProofImage(""); setProofError(""); setSavedPaymentId("");
     if (proofRef.current) proofRef.current.value = "";
   }
 
@@ -59,8 +62,8 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     setProofError(null);
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!["image/png", "image/jpeg", "image/jpg", "image/webp"].includes(file.type)) {
-      setProofError("Please upload a JPG, PNG or WEBP image.");
+    if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
+      setProofError("Please upload a JPG or PNG image.");
       return;
     }
     if (file.size > 3 * 1024 * 1024) {
@@ -70,6 +73,10 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     const reader = new FileReader();
     reader.onload = () => setProofImage(reader.result as string);
     reader.readAsDataURL(file);
+  }
+
+  function copyAccount() {
+    navigator.clipboard.writeText(BANK.number).then(() => toast.success("Account number copied"));
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -84,11 +91,8 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     }
     setIsSubmitting(true);
 
-    // Save submission for admin review
-    addPayment({
-      fullName: name,
-      phone,
-      email,
+    const entry = addPayment({
+      fullName: name, phone, email,
       eventId: event.id,
       eventName: event.title,
       ticketType: selectedTier,
@@ -97,22 +101,8 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
       proofImage: proofImage || "",
     });
 
-    const lines = [
-      "🎉 New Event Request",
-      "",
-      `👤 Name: ${name}`,
-      `📞 Phone: ${phone}`,
-      `📧 Email: ${email}`,
-      `🎟 Event: ${event.title}`,
-      `🎫 Tier: ${selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)}`,
-      `🔢 Quantity: ${quantity}`,
-      `💰 Total: ${total === 0 ? "Free" : `₦${total.toLocaleString()}`}`,
-    ];
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
-
-    toast.success("Redirecting you to WhatsApp to complete your booking...");
-    await new Promise((r) => setTimeout(r, 700));
-    window.open(url, "_blank", "noopener,noreferrer");
+    setSavedPaymentId(entry.id);
+    await new Promise((r) => setTimeout(r, 400));
     setIsSubmitting(false);
     setStep("confirmation");
   }
@@ -127,14 +117,14 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
-        {step === "form" && (
+      <DialogContent className="sm:max-w-[520px] max-h-[90vh] overflow-y-auto">
+        {step === "tier" && (
           <>
             <DialogHeader>
               <DialogTitle className="font-display text-xl flex items-center gap-2">
-                <Ticket className="h-5 w-5 text-primary" /> Request a Spot
+                <Ticket className="h-5 w-5 text-primary" /> Buy Ticket
               </DialogTitle>
-              <DialogDescription>Send your booking details on WhatsApp</DialogDescription>
+              <DialogDescription>Select your ticket tier and quantity</DialogDescription>
             </DialogHeader>
 
             <div className="rounded-lg border border-border bg-secondary/30 p-4 space-y-2">
@@ -150,16 +140,8 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
               <Label className="text-sm font-semibold">Select Ticket Tier</Label>
               <div className="grid gap-2">
                 {tiers.map((t) => (
-                  <button
-                    key={t.key}
-                    type="button"
-                    onClick={() => setSelectedTier(t.key)}
-                    className={`flex items-center justify-between rounded-lg border p-3 text-left transition-all ${
-                      selectedTier === t.key
-                        ? "border-primary bg-primary/5 ring-1 ring-primary"
-                        : "border-border hover:border-primary/40"
-                    }`}
-                  >
+                  <button key={t.key} type="button" onClick={() => setSelectedTier(t.key)}
+                    className={`flex items-center justify-between rounded-lg border p-3 text-left transition-all ${selectedTier === t.key ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border hover:border-primary/40"}`}>
                     <div>
                       <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
                         {t.label}
@@ -175,118 +157,140 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
               </div>
             </div>
 
+            <div className="space-y-2">
+              <Label>Quantity</Label>
+              <div className="flex items-center gap-3">
+                <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={() => setQuantity(Math.max(1, quantity - 1))}>
+                  <Minus className="h-4 w-4" />
+                </Button>
+                <span className="w-8 text-center font-bold text-foreground">{quantity}</span>
+                <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={() => setQuantity(Math.min(10, quantity + 1))}>
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between rounded-lg bg-primary/10 p-3">
+              <span className="text-sm font-medium text-foreground">Total</span>
+              <span className="text-lg font-bold text-primary">{total === 0 ? "Free" : `₦${total.toLocaleString()}`}</span>
+            </div>
+
+            <Button variant="hero" size="lg" className="w-full" onClick={() => setStep("payment")}>
+              Continue <ArrowRight className="h-4 w-4" />
+            </Button>
+          </>
+        )}
+
+        {step === "payment" && (
+          <>
+            <DialogHeader>
+              <DialogTitle className="font-display text-xl flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-primary" /> Bank Transfer
+              </DialogTitle>
+              <DialogDescription>Pay via bank transfer and upload your proof</DialogDescription>
+            </DialogHeader>
+
+            {requiresProof && (
+              <div className="rounded-xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-transparent p-4 space-y-3">
+                <p className="text-[11px] uppercase tracking-wider font-semibold text-primary">Transfer ₦{total.toLocaleString()} to:</p>
+                <div className="space-y-2 text-sm">
+                  <div>
+                    <p className="text-[10px] uppercase text-muted-foreground">Bank Name</p>
+                    <p className="font-semibold text-foreground">{BANK.name}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase text-muted-foreground">Account Name</p>
+                    <p className="font-semibold text-foreground">{BANK.account}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase text-muted-foreground">Account Number</p>
+                    <div className="flex items-center justify-between gap-2 rounded-md bg-background border border-border px-3 py-2">
+                      <span className="font-mono font-bold text-base text-foreground">{BANK.number}</span>
+                      <Button type="button" variant="ghost" size="sm" onClick={copyAccount}>
+                        <Copy className="h-3.5 w-3.5" /> Copy
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs text-foreground/80 border-t border-border/50 pt-2">
+                  After making payment, upload your payment proof below.
+                </p>
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="ticket-name">Full Name</Label>
-                <Input id="ticket-name" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required />
+                <Input id="ticket-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" required />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ticket-email">Email Address</Label>
-                <Input id="ticket-email" type="email" placeholder="john@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <Input id="ticket-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" required />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ticket-phone">Phone Number</Label>
-                <Input id="ticket-phone" type="tel" placeholder="+234 800 000 0000" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-              </div>
-
-              <div className="space-y-2">
-                <Label>Quantity</Label>
-                <div className="flex items-center gap-3">
-                  <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={() => setQuantity(Math.max(1, quantity - 1))}>
-                    <Minus className="h-4 w-4" />
-                  </Button>
-                  <span className="w-8 text-center font-bold text-foreground">{quantity}</span>
-                  <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={() => setQuantity(Math.min(10, quantity + 1))}>
-                    <Plus className="h-4 w-4" />
-                  </Button>
-                </div>
+                <Input id="ticket-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+234 800 000 0000" required />
               </div>
 
               {requiresProof && (
                 <div className="space-y-2">
                   <Label htmlFor="proof-upload" className="flex items-center gap-1.5">
-                    <Upload className="h-3.5 w-3.5 text-primary" /> Payment Proof (screenshot)
+                    <Upload className="h-3.5 w-3.5 text-primary" /> Payment Proof
                   </Label>
-                  <input
-                    ref={proofRef}
-                    id="proof-upload"
-                    type="file"
-                    accept="image/png,image/jpeg,image/jpg,image/webp"
-                    onChange={handleProofUpload}
-                    className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
-                  />
+                  <input ref={proofRef} id="proof-upload" type="file" accept="image/png,image/jpeg,image/jpg" onChange={handleProofUpload}
+                    className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer" />
+                  <p className="text-[11px] text-muted-foreground">Upload from gallery or device · JPG or PNG · max 3MB</p>
                   {proofError && <p className="text-xs text-destructive">{proofError}</p>}
                   {proofImage && (
                     <div className="relative mt-2 rounded-lg overflow-hidden border border-border">
                       <img src={proofImage} alt="Payment proof" className="w-full max-h-40 object-contain bg-secondary/30" />
-                      <button
-                        type="button"
-                        onClick={() => { setProofImage(""); if (proofRef.current) proofRef.current.value = ""; }}
-                        className="absolute top-2 right-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-black"
-                        aria-label="Remove proof"
-                      >
+                      <button type="button" onClick={() => { setProofImage(""); if (proofRef.current) proofRef.current.value = ""; }}
+                        className="absolute top-2 right-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-black" aria-label="Remove proof">
                         <X className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   )}
-                  <p className="text-[11px] text-muted-foreground">Upload a screenshot of your transfer/payment. Admin will verify and approve your ticket.</p>
                 </div>
               )}
 
-              <div className="flex items-center justify-between rounded-lg bg-primary/10 p-3">
-                <span className="text-sm font-medium text-foreground">Total</span>
-                <span className="text-lg font-bold text-primary">
-                  {total === 0 ? "Free" : `₦${total.toLocaleString()}`}
-                </span>
+              <div className="flex gap-2">
+                <Button type="button" variant="outline" className="flex-1" onClick={() => setStep("tier")}>Back</Button>
+                <Button type="submit" variant="hero" className="flex-1" disabled={isSubmitting}>
+                  {isSubmitting ? (<><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</>) : "Submit for Verification"}
+                </Button>
               </div>
-
-              <Button type="submit" variant="hero" size="lg" className="w-full rounded-xl bg-[#25D366] hover:bg-[#1FB855] text-white font-semibold gap-2" disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <><Loader2 className="h-4 w-4 animate-spin" /> Redirecting you to WhatsApp...</>
-                ) : (
-                  <><MessageCircle className="h-5 w-5" /> Send Request via WhatsApp</>
-                )}
-              </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Your booking details will be sent to us on WhatsApp to complete your booking.
-              </p>
             </form>
           </>
         )}
 
         {step === "confirmation" && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col items-center text-center py-6 space-y-5"
-          >
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center text-center py-6 space-y-5">
             <div className="rounded-full bg-green-100 dark:bg-green-900/30 p-4">
               <CheckCircle className="h-12 w-12 text-green-600 dark:text-green-400" />
             </div>
-
             <div>
-              <h2 className="font-display text-xl font-bold text-foreground">
-                Your request has been received successfully.
-              </h2>
+              <h2 className="font-display text-xl font-bold text-foreground">Submitted Successfully</h2>
               <p className="text-sm text-muted-foreground mt-2">
-                You will now be redirected to WhatsApp to complete your booking.
+                Your ticket is <span className="font-semibold text-amber-600">Pending Verification</span>. We'll review your payment proof and approve your ticket shortly.
               </p>
             </div>
 
             <div className="rounded-lg bg-secondary/50 p-4 w-full text-left space-y-1.5">
               <p className="text-sm font-semibold text-foreground">{event.title}</p>
-              <p className="text-xs text-muted-foreground">{name} · {quantity} × {selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1)}</p>
-              <p className="text-xs text-muted-foreground">{new Date(event.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · {event.time}</p>
-              {total > 0 && (
-                <p className="text-xs text-muted-foreground">Amount: <span className="font-semibold text-foreground">₦{total.toLocaleString()}</span></p>
-              )}
+              <p className="text-xs text-muted-foreground">{name} · {quantity} × {selectedTier}</p>
+              {total > 0 && <p className="text-xs text-muted-foreground">Amount: <span className="font-semibold text-foreground">₦{total.toLocaleString()}</span></p>}
             </div>
 
-            <p className="text-xs text-muted-foreground">If WhatsApp didn't open, please check your browser pop-up settings.</p>
-
-            <Button variant="outline" className="w-full" onClick={() => handleOpenChange(false)}>
-              Close
-            </Button>
+            <div className="w-full space-y-2">
+              <Button variant="hero" className="w-full" onClick={() => {
+                handleOpenChange(false);
+                navigate({ to: "/ticket/$paymentId", params: { paymentId: savedPaymentId } });
+              }}>
+                View My Ticket <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button variant="outline" className="w-full" onClick={() => handleOpenChange(false)}>Close</Button>
+            </div>
+            <p className="text-[11px] text-muted-foreground">Bookmark your ticket page — it will activate with a QR code once approved.</p>
           </motion.div>
         )}
       </DialogContent>

@@ -361,6 +361,11 @@ function AdminPage() {
               {previewPayment.confirmationCode && (
                 <p><span className="text-foreground font-medium">Ticket Code:</span> {previewPayment.confirmationCode}</p>
               )}
+              {previewPayment.status === "approved" && (
+                <a href={`/ticket/${previewPayment.id}`} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-primary hover:underline font-medium">
+                  Open ticket page →
+                </a>
+              )}
             </div>
           )}
         </DialogContent>
