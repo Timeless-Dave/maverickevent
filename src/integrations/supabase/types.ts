@@ -14,7 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      events: {
+        Row: {
+          available_tickets: number | null
+          category: string
+          created_at: string
+          date: string
+          description: string
+          featured: boolean
+          id: string
+          image: string
+          location: string
+          price_free: number | null
+          price_regular: number
+          price_vip: number
+          status: string
+          time: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          available_tickets?: number | null
+          category?: string
+          created_at?: string
+          date: string
+          description?: string
+          featured?: boolean
+          id: string
+          image?: string
+          location?: string
+          price_free?: number | null
+          price_regular?: number
+          price_vip?: number
+          status?: string
+          time?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          available_tickets?: number | null
+          category?: string
+          created_at?: string
+          date?: string
+          description?: string
+          featured?: boolean
+          id?: string
+          image?: string
+          location?: string
+          price_free?: number | null
+          price_regular?: number
+          price_vip?: number
+          status?: string
+          time?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
