@@ -77,7 +77,11 @@ function EventsPage() {
         ))}
       </div>
 
-      {filtered.length === 0 ? (
+      {loading ? (
+        <div className="flex items-center justify-center py-20 text-muted-foreground gap-2">
+          <Loader2 className="h-5 w-5 animate-spin" /> Loading events...
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="text-center py-20 text-muted-foreground">
           <p className="text-lg font-medium">No events found</p>
           <p className="text-sm mt-1">Try adjusting your search or filters</p>
