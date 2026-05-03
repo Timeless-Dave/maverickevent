@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { addCustomEvent, deleteCustomEvent, getCustomEvents, getAllEvents } from "@/lib/events-store";
+import { addEvent, deleteEvent, useEvents } from "@/lib/events-store";
 import type { EventData } from "@/lib/events-data";
 import { getPayments, updatePaymentStatus, deletePayment, type TicketPayment, type PaymentStatus } from "@/lib/payments-store";
 import { toast } from "sonner";
