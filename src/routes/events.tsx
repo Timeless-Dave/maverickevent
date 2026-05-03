@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { EventCard } from "@/components/EventCard";
-import { getAllEvents } from "@/lib/events-store";
+import { useEvents } from "@/lib/events-store";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/events")({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/events")({
 });
 
 function EventsPage() {
-  const allEvents = getAllEvents();
+  const { events: allEvents, loading } = useEvents();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
