@@ -8,7 +8,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { EventCard } from "@/components/EventCard";
 import { CountdownTimer } from "@/components/CountdownTimer";
-import { getFeaturedEvents, testimonials } from "@/lib/events-data";
+import { testimonials } from "@/lib/events-data";
+import { useEvents } from "@/lib/events-store";
 import { useState } from "react";
 
 export const Route = createFileRoute("/")({
@@ -16,7 +17,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const featured = getFeaturedEvents();
+  const { events } = useEvents();
+  const featured = events.filter((e) => e.featured);
   const nextEvent = featured[0];
   const [email, setEmail] = useState("");
 
