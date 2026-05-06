@@ -128,7 +128,7 @@ export function EventBookingForm() {
         </div>
         <h3 className="font-display text-2xl font-bold text-foreground">Request Sent!</h3>
         <p className="mt-2 text-muted-foreground">
-          We've opened WhatsApp with your event details. If it didn't open, please check your browser pop-up settings.
+          Thank you for contacting Maverick Event. We have received your request and will get back to you shortly.
         </p>
         <Button
           className="mt-6"
