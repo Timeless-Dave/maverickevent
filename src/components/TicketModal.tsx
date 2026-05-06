@@ -102,7 +102,38 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
     });
 
     setSavedPaymentId(entry.id);
-    await new Promise((r) => setTimeout(r, 400));
+
+    // Send email notifications (admin + user confirmation)
+    try {
+      const { sendFormEmails } = await import("@/lib/email");
+      const message = [
+        `🎟 Ticket Purchase — ${event.title}`,
+        ``,
+        `Ticket Type: ${selectedTier.toUpperCase()}`,
+        `Quantity: ${quantity}`,
+        `Total Amount: ₦${total.toLocaleString()}`,
+        ``,
+        `Buyer: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        ``,
+        `Status: Pending Verification`,
+        `Payment Reference ID: ${entry.id}`,
+      ].join("\n");
+      await sendFormEmails({
+        form_type: "Ticket Purchase",
+        from_name: name,
+        from_email: email,
+        phone,
+        event_type: event.title,
+        message,
+      });
+      toast.success("Submitted! Check your email for confirmation.");
+    } catch (err) {
+      console.warn("Email notification failed", err);
+    }
+
+    await new Promise((r) => setTimeout(r, 200));
     setIsSubmitting(false);
     setStep("confirmation");
   }
