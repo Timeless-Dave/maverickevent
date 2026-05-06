@@ -226,16 +226,16 @@ export function EventBookingForm() {
       <Button variant="hero" size="lg" type="submit" className="w-full" disabled={submitting}>
         {submitting ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" /> Redirecting to WhatsApp...
+            <Loader2 className="h-4 w-4 animate-spin" /> Sending...
           </>
         ) : (
           <>
-            Send via WhatsApp <Send className="h-4 w-4" />
+            Send Request <Send className="h-4 w-4" />
           </>
         )}
       </Button>
       <p className="text-center text-xs text-muted-foreground">
-        Your details will open in WhatsApp so we can follow up directly.
+        We'll email you a confirmation and follow up shortly.
       </p>
     </form>
   );
