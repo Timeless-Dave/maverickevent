@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle, Loader2 } from "lucide-react";
 
 const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
+import { sendFormEmails, whatsappFallbackUrl } from "@/lib/email";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -27,10 +29,42 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    const fd = new FormData(e.currentTarget);
+    const name = String(fd.get("name") ?? "").trim();
+    const email = String(fd.get("email") ?? "").trim();
+    const phone = String(fd.get("phone") ?? "").trim();
+    const message = String(fd.get("message") ?? "").trim();
+
+    if (!name || !email || !message) {
+      toast.error("Please complete all required fields");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await sendFormEmails({
+        form_type: "Contact Form",
+        from_name: name,
+        from_email: email,
+        phone,
+        message,
+      });
+      toast.success("Message sent! Check your email for confirmation.");
+      setSent(true);
+    } catch (err) {
+      console.error(err);
+      const wa = whatsappFallbackUrl(
+        `Hello, I'm ${name} (${email}). ${message}`
+      );
+      toast.error("Email failed. Opening WhatsApp instead...");
+      window.open(wa, "_blank", "noopener,noreferrer");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -79,27 +113,35 @@ function ContactPage() {
                 <Send className="h-7 w-7 text-white" />
               </div>
               <h2 className="font-display text-2xl font-bold text-foreground">Message Sent!</h2>
-              <p className="text-muted-foreground mt-2">We'll get back to you soon.</p>
+              <p className="text-muted-foreground mt-2">Thank you for contacting Maverick Event. We have received your request and will get back to you shortly.</p>
               <Button className="mt-6" onClick={() => setSent(false)}>Send Another</Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-border bg-card p-6 md:p-8">
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" required placeholder="Your name" />
+                  <Label htmlFor="name">Full Name *</Label>
+                  <Input id="name" name="name" required placeholder="Your name" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" required placeholder="you@example.com" />
+                  <Label htmlFor="email">Email *</Label>
+                  <Input id="email" name="email" type="email" required placeholder="you@example.com" />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
-                <Textarea id="message" required placeholder="Tell us what's on your mind..." rows={6} />
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input id="phone" name="phone" type="tel" placeholder="08012345678" />
               </div>
-              <Button variant="hero" size="lg" type="submit" className="w-full">
-                Send Message <Send className="h-4 w-4" />
+              <div className="space-y-2">
+                <Label htmlFor="message">Message *</Label>
+                <Textarea id="message" name="message" required placeholder="Tell us what's on your mind..." rows={6} />
+              </div>
+              <Button variant="hero" size="lg" type="submit" className="w-full" disabled={submitting}>
+                {submitting ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Sending...</>
+                ) : (
+                  <>Send Message <Send className="h-4 w-4" /></>
+                )}
               </Button>
             </form>
           )}
