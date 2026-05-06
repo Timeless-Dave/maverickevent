@@ -92,14 +92,28 @@ export function EventBookingForm() {
       lines.push("", `📝 Notes: ${d.notes.trim()}`);
     }
     const message = lines.join("\n");
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
-    toast.success("Redirecting to WhatsApp...");
-    setTimeout(() => {
-      window.open(url, "_blank", "noopener,noreferrer");
-      setSubmitting(false);
-      setDone(true);
-    }, 600);
+    (async () => {
+      try {
+        await sendFormEmails({
+          form_type: "Plan Event Form",
+          from_name: d.name,
+          from_email: d.email,
+          phone: d.phone,
+          event_type: d.eventType,
+          message,
+        });
+        toast.success("Request sent! Check your email for confirmation.");
+        setDone(true);
+      } catch (err) {
+        console.error(err);
+        toast.error("Email failed. Opening WhatsApp instead...");
+        window.open(whatsappFallbackUrl(message), "_blank", "noopener,noreferrer");
+        setDone(true);
+      } finally {
+        setSubmitting(false);
+      }
+    })();
   };
 
   if (done) {
