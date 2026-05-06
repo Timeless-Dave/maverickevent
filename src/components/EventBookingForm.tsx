@@ -9,8 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-
-const WHATSAPP_PHONE = "2348064544333";
+import { sendFormEmails, whatsappFallbackUrl } from "@/lib/email";
 
 const SERVICES = [
   "Catering",
@@ -93,14 +92,28 @@ export function EventBookingForm() {
       lines.push("", `📝 Notes: ${d.notes.trim()}`);
     }
     const message = lines.join("\n");
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
-    toast.success("Redirecting to WhatsApp...");
-    setTimeout(() => {
-      window.open(url, "_blank", "noopener,noreferrer");
-      setSubmitting(false);
-      setDone(true);
-    }, 600);
+    (async () => {
+      try {
+        await sendFormEmails({
+          form_type: "Plan Event Form",
+          from_name: d.name,
+          from_email: d.email,
+          phone: d.phone,
+          event_type: d.eventType,
+          message,
+        });
+        toast.success("Request sent! Check your email for confirmation.");
+        setDone(true);
+      } catch (err) {
+        console.error(err);
+        toast.error("Email failed. Opening WhatsApp instead...");
+        window.open(whatsappFallbackUrl(message), "_blank", "noopener,noreferrer");
+        setDone(true);
+      } finally {
+        setSubmitting(false);
+      }
+    })();
   };
 
   if (done) {
@@ -115,7 +128,7 @@ export function EventBookingForm() {
         </div>
         <h3 className="font-display text-2xl font-bold text-foreground">Request Sent!</h3>
         <p className="mt-2 text-muted-foreground">
-          We've opened WhatsApp with your event details. If it didn't open, please check your browser pop-up settings.
+          Thank you for contacting Maverick Event. We have received your request and will get back to you shortly.
         </p>
         <Button
           className="mt-6"
@@ -213,16 +226,16 @@ export function EventBookingForm() {
       <Button variant="hero" size="lg" type="submit" className="w-full" disabled={submitting}>
         {submitting ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" /> Redirecting to WhatsApp...
+            <Loader2 className="h-4 w-4 animate-spin" /> Sending...
           </>
         ) : (
           <>
-            Send via WhatsApp <Send className="h-4 w-4" />
+            Send Request <Send className="h-4 w-4" />
           </>
         )}
       </Button>
       <p className="text-center text-xs text-muted-foreground">
-        Your details will open in WhatsApp so we can follow up directly.
+        We'll email you a confirmation and follow up shortly.
       </p>
     </form>
   );
