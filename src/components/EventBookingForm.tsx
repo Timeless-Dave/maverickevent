@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { sendFormEmails, whatsappFallbackUrl } from "@/lib/email";
+import { sendFormEmails } from "@/lib/email";
 
 const SERVICES = [
   "Catering",
@@ -103,13 +103,11 @@ export function EventBookingForm() {
           event_type: d.eventType,
           message,
         });
-        toast.success("Request sent! Check your email for confirmation.");
+        toast.success("Message sent successfully. We will contact you shortly.");
         setDone(true);
       } catch (err) {
         console.error(err);
-        toast.error("Email failed. Opening WhatsApp instead...");
-        window.open(whatsappFallbackUrl(message), "_blank", "noopener,noreferrer");
-        setDone(true);
+        toast.error("Unable to send message. Please try again later.");
       } finally {
         setSubmitting(false);
       }

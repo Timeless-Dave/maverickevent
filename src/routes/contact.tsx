@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { sendFormEmails, whatsappFallbackUrl } from "@/lib/email";
+import { sendFormEmails } from "@/lib/email";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -53,15 +53,11 @@ function ContactPage() {
         phone,
         message,
       });
-      toast.success("Message sent! Check your email for confirmation.");
+      toast.success("Message sent successfully. We will contact you shortly.");
       setSent(true);
     } catch (err) {
       console.error(err);
-      const wa = whatsappFallbackUrl(
-        `Hello, I'm ${name} (${email}). ${message}`
-      );
-      toast.error("Email failed. Opening WhatsApp instead...");
-      window.open(wa, "_blank", "noopener,noreferrer");
+      toast.error("Unable to send message. Please try again later.");
     } finally {
       setSubmitting(false);
     }

@@ -128,9 +128,10 @@ export function TicketModal({ event, open, onOpenChange }: TicketModalProps) {
         event_type: event.title,
         message,
       });
-      toast.success("Submitted! Check your email for confirmation.");
+      toast.success("Message sent successfully. We will contact you shortly.");
     } catch (err) {
       console.warn("Email notification failed", err);
+      toast.error("Unable to send message. Please try again later.");
     }
 
     await new Promise((r) => setTimeout(r, 200));
