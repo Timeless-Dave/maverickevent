@@ -103,13 +103,11 @@ export function EventBookingForm() {
           event_type: d.eventType,
           message,
         });
-        toast.success("Request sent! Check your email for confirmation.");
+        toast.success("Message sent successfully. We will contact you shortly.");
         setDone(true);
       } catch (err) {
         console.error(err);
-        toast.error("Email failed. Opening WhatsApp instead...");
-        window.open(whatsappFallbackUrl(message), "_blank", "noopener,noreferrer");
-        setDone(true);
+        toast.error("Unable to send message. Please try again later.");
       } finally {
         setSubmitting(false);
       }
