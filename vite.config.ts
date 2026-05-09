@@ -6,4 +6,18 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig();
+export default defineConfig({
+  // Static HTML for hosts that only serve files (Netlify, Vercel static).
+  // Without prerender, `dist/client` has no index.html and paths 404.
+  tanstackStart: {
+    prerender: {
+      enabled: true,
+      autoSubfolderIndex: true,
+      autoStaticPathsDiscovery: true,
+      crawlLinks: true,
+    },
+  },
+  // Cloudflare's Vite output layout breaks prerender (preview expects Node server.js).
+  // Omit for static hosts (Netlify/Vercel). Re-enable for Cloudflare Workers deploys.
+  cloudflare: false,
+});
